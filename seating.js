@@ -275,7 +275,10 @@
     event.preventDefault();
     closeSuggestions();
     const guest=findGuest();
-    if(guest?.seat)focusAssignedSeat(true);
+    if(guest?.seat){
+      input.blur();
+      focusAssignedSeat(true);
+    }
   });
   input.addEventListener('focus',renderSuggestions);
   input.addEventListener('input',renderSuggestions);
