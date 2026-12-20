@@ -14,3 +14,6 @@ Extract the ZIP, open PowerShell inside the jb-wedding folder, then run `python 
 
 ## Background music
 The supplied MP3 is included at `assets/song.mp3`, trimmed to 3:06 so the musical intro is skipped. The untrimmed recording is retained locally as `assets/song-original.mp3`. Tapping the corner disc opens the music player, and the play button starts playback with a four-second fade to 65% volume. Music loops, plays a short record-scratch effect when deliberately paused, and collapses back to the spinning disc when the guest scrolls. On supported mobile browsers, the phone lock screen shows the matching couple artwork, song title, artist, playback progress, and media controls. Ensure you have permission to publish the recording before deploying to a public repository or website.
+
+## Sticker artwork
+The scrapbook sticker SVGs are from [Twemoji 14.0.2](https://github.com/twitter/twemoji/tree/v14.0.2/assets/svg). Copyright Twitter, Inc. and other contributors; graphics are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The artwork is displayed on original torn-paper backings created for this site.
