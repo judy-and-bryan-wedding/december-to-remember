@@ -5,6 +5,7 @@ const musicPanel=document.getElementById('music-panel');
 const musicToggle=document.getElementById('music-toggle');
 let fadeFrame=0;
 let playerOpen=false;
+let scratchContext=null;
 
 const mediaSession='mediaSession' in navigator&&'MediaMetadata' in window?navigator.mediaSession:null;
 
@@ -44,10 +45,7 @@ if(mediaSession){
     }]
   });
   setMediaAction('play',()=>playMusic());
-  setMediaAction('pause',()=>{
-    cancelAnimationFrame(fadeFrame);
-    song.pause();
-  });
+  setMediaAction('pause',pauseMusic);
   setMediaAction('seekbackward',details=>seekBy(-(details.seekOffset||10)));
   setMediaAction('seekforward',details=>seekBy(details.seekOffset||10));
   setMediaAction('seekto',details=>{
@@ -87,6 +85,57 @@ function setPlayerOpen(open){
   musicPanel.setAttribute('aria-hidden',String(!open));
 }
 
+function playRecordScratch(){
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)return;
+
+  try{
+    scratchContext=scratchContext||new AudioContextClass();
+    scratchContext.resume().catch(()=>{});
+
+    const duration=.46;
+    const sampleRate=scratchContext.sampleRate;
+    const buffer=scratchContext.createBuffer(1,Math.ceil(sampleRate*duration),sampleRate);
+    const samples=buffer.getChannelData(0);
+    let lastNoise=0;
+
+    for(let index=0;index<samples.length;index++){
+      const progress=index/samples.length;
+      const envelope=Math.sin(Math.PI*progress)*Math.pow(1-progress,.35);
+      const noise=Math.random()*2-1;
+      lastNoise=lastNoise*.18+noise*.82;
+      const groove=Math.sin(2*Math.PI*(34-22*progress)*index/sampleRate);
+      samples[index]=(lastNoise*.76+groove*.24)*envelope;
+    }
+
+    const source=scratchContext.createBufferSource();
+    const filter=scratchContext.createBiquadFilter();
+    const scratchGain=scratchContext.createGain();
+    const now=scratchContext.currentTime;
+
+    source.buffer=buffer;
+    source.playbackRate.setValueAtTime(1.35,now);
+    source.playbackRate.exponentialRampToValueAtTime(.42,now+duration);
+    filter.type='bandpass';
+    filter.frequency.setValueAtTime(2600,now);
+    filter.frequency.exponentialRampToValueAtTime(650,now+duration);
+    filter.Q.value=.7;
+    scratchGain.gain.setValueAtTime(.0001,now);
+    scratchGain.gain.exponentialRampToValueAtTime(.32,now+.018);
+    scratchGain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+    source.connect(filter).connect(scratchGain).connect(scratchContext.destination);
+    source.start(now);
+    source.stop(now+duration+.02);
+  }catch{}
+}
+
+function pauseMusic(){
+  if(song.paused)return;
+  cancelAnimationFrame(fadeFrame);
+  playRecordScratch();
+  song.pause();
+}
+
 async function playMusic(){
   cancelAnimationFrame(fadeFrame);
   try{
@@ -117,7 +166,7 @@ music.addEventListener('animationend',event=>{
 });
 musicToggle.addEventListener('click',()=>{
   if(song.paused)playMusic();
-  else{cancelAnimationFrame(fadeFrame);song.pause();}
+  else pauseMusic();
 });
 window.addEventListener('scroll',()=>{
   if(playerOpen&&!song.paused)setPlayerOpen(false);

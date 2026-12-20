@@ -12,21 +12,21 @@
     'Jefferson Tan','Maria Catherine Sango','Alaine Toldo'
   ];
 
-  // Original numbers supplied by the couple. Seat 13 is inserted for Alaine;
-  // every original seat numbered 13 or higher moves forward by one.
+  // The supplied plan is read down the left side of each table, then down the
+  // right side. Seat 13 is inserted for Alaine, so plan seats 13+ shift by one.
   const originalSeats=new Map([
-    ['Esther Celine Sampaga',30],['Alyzza Ann Guevarra',46],['Felirose Nuevo',22],['Jemar Rañin',10],
+    ['Esther Celine Sampaga',30],['Alyzza Ann Guevarra',48],['Felirose Nuevo',44],['Jemar Rañin',10],
     ['Catherine Malto',33],['Adrian Sampaga',32],['Patricia Marie Tungcab-Sampaga',31],['Catherine Lao',28],
-    ['Andong Sampaga III',27],['Cherry Mae Fuentes',12],['Lyssa Eunice Sampaga',35],['Jaselle Jimenez',16],
-    ['Rosario Bernadeth Baltazar',47],['Celyn Cortez',45],['Janella Gail Guevarra',18],['Jerwin Guevarra',20],
-    ['Bernard Jay Sampaga',29],['Eriel Fredrick Abizo',40],['Pierre Angelli Abizo',41],['Niña Eunice Abizo',42],
+    ['Andong Sampaga III',27],['Cherry Mae Fuentes',12],['Lyssa Eunice Sampaga',34],['Jaselle Jimenez',16],
+    ['Rosario Bernadeth Baltazar',21],['Celyn Cortez',47],['Janella Gail Guevarra',18],['Jerwin Guevarra',20],
+    ['Bernard Jay Sampaga',29],['Eriel Fredrick Abizo',39],['Pierre Angelli Abizo',40],['Niña Eunice Abizo',41],
     ['Mirasol Sampaga',25],['Jerome Guevarra',15],['Steffany Maddison Sampaga',24],['Estilita Cruz',26],
-    ['Steven Matthew Sampaga',37],['Arnold Parilla',36],['Rowena Guevarra',13],['Joselito Guevarra',14],
-    ['Ian Gabriel Toldo',6],['Ravenmarc Sacare',11],['Janine Dagdag',48],['Lorna Gotardo',3],
-    ['Louise Alessandra Nuevo',23],['Lucia Cortez',21],['Macon Nabong',46],['Ginalyn Guevarra',19],
-    ['Marc Andrew Tan',7],['Felicidad Abizo',38],['Elino Abizo Jr',39],['Arcelli Adona',44],
+    ['Steven Matthew Sampaga',36],['Arnold Parilla',35],['Rowena Guevarra',13],['Joselito Guevarra',14],
+    ['Ian Gabriel Toldo',6],['Ravenmarc Sacare',11],['Janine Dagdag',22],['Lorna Gotardo',3],
+    ['Louise Alessandra Nuevo',45],['Lucia Cortez',43],['Macon Nabong',42],['Ginalyn Guevarra',19],
+    ['Marc Andrew Tan',7],['Felicidad Abizo',37],['Elino Abizo Jr',38],['Arcelli Adona',46],
     ['Joshua Guevarra',17],['Berlin Sze-Ching',2],['Eric Ching',8],['Spencer Sze',1],['Rona Lim',5],
-    ['Paul Dagdag',43],['Jefferson Tan',9],['Maria Catherine Sango',4]
+    ['Paul Dagdag',23],['Jefferson Tan',9],['Maria Catherine Sango',4]
   ]);
 
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
