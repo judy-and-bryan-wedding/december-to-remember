@@ -64,9 +64,32 @@ const petalShapes=[
   'M23 62C13 54 5 46 4 30C3 18 8 8 14 7C19 6 21 11 21 17C24 11 29 8 33 11C38 16 35 31 31 40C28 49 25 56 23 62Z'
 ];
 
+const petalFolds=[
+  'M20 61C25 49 33 38 36 24C38 13 32 6 26 5C22 5 20.5 9 20 13C23 27 25 44 20 61Z',
+  'M18 61C25 52 32 42 36 26C38 18 33 13 28 14C25 15 23 18 22 21C25 34 24 49 18 61Z',
+  'M20 61C26 52 34 41 36 27C38 15 31 6 25 7C21 8 20 12 20 16C23 29 25 46 20 61Z',
+  'M23 61C28 51 33 40 35 28C37 18 33 11 29 10C25 10 22 14 21 17C25 29 28 44 23 61Z'
+];
+
 document.querySelectorAll('.petals b').forEach((petal,index)=>{
   const type=index%4;
-  petal.querySelectorAll('svg > path:first-of-type').forEach(path=>path.setAttribute('d',petalShapes[type]));
+  petal.querySelectorAll('svg').forEach(svg=>{
+    const paths=svg.querySelectorAll(':scope > path');
+    const face=paths[0];
+    const gloss=paths[1];
+    const ridge=paths[2];
+    const fold=document.createElementNS('http://www.w3.org/2000/svg','path');
+
+    face.classList.add('petal-face');
+    face.setAttribute('d',petalShapes[type]);
+    fold.classList.add('petal-fold');
+    fold.setAttribute('d',petalFolds[type]);
+    gloss.classList.add('petal-gloss');
+    gloss.setAttribute('d','M8 25C9 15 14 8 19 7C16 13 12 20 8 25Z');
+    ridge.classList.add('petal-ridge');
+    ridge.setAttribute('d','M20 60C18 47 17 28 20 10');
+    face.after(fold);
+  });
 });
 
 function syncMusicButton(){

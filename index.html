@@ -244,8 +244,12 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 .petals{contain:layout paint}
 .petals b{perspective:480px;transform-origin:50% 50%;will-change:transform}
 .petals .fl{transform-origin:50% 72%;transform-style:preserve-3d;animation:petal-tumble-natural var(--turn-time,4s) linear var(--fl2,0s) infinite;will-change:transform}
-.petals svg{filter:drop-shadow(0 3px 3px rgba(47,74,44,.18))}
+.petals svg{overflow:visible;filter:drop-shadow(0 3px 3px rgba(47,74,44,.22)) drop-shadow(0 1px 0 rgba(255,255,255,.28))}
 .petals svg+svg{filter:brightness(.76) saturate(.82)}
+.petals .petal-face{stroke:rgba(54,82,51,.58);stroke-width:1.55;stroke-linejoin:round;paint-order:stroke fill}
+.petals .petal-fold{fill:rgba(47,75,44,.28);stroke:rgba(43,67,40,.35);stroke-width:.55;mix-blend-mode:multiply}
+.petals .petal-gloss{fill:rgba(255,255,255,.42)}
+.petals .petal-ridge{fill:none;stroke:rgba(255,255,255,.38);stroke-width:1.05;stroke-linecap:round}
 .petals .pa{animation:petal-drop-a var(--fall-time,15s) linear var(--fl,0s) infinite}
 .petals .pb{animation:petal-drop-b var(--fall-time,13s) linear var(--fl,0s) infinite}
 .petals .pc{animation:petal-drop-c var(--fall-time,17s) linear var(--fl,0s) infinite}
@@ -407,7 +411,7 @@ function f(){var x=Math.floor(Math.max(0,t-Date.now())/1000);e.d.textContent=p(M
 f();setInterval(f,1000)})();
 </script>
 <script src="seating.js?v=10"></script>
-<script src="music.js?v=10"></script>
+<script src="music.js?v=11"></script>
 <script type="module" src="gallery.js"></script>
 </body>
 </html>
