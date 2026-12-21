@@ -122,6 +122,7 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 .page-sticker{z-index:4;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(57,47,27,.2)) drop-shadow(0 7px 8px rgba(57,47,27,.12))}
 .page-sticker img{display:block;width:100%;height:100%;object-fit:contain}
 .card[data-k="1"]{--r:0deg!important}
+.card-0[data-k="1"]{margin-left:-12px}
 .ttl[data-k="1"]{margin-left:24px}
 .txt[data-k="1"]{margin-left:-24px}
 .story-cutout.heart,.story-cutout.rings{--cut-paper:#f3ded5;--cut-paper-back:#d7b9aa;color:#9a7750}
@@ -422,7 +423,7 @@ var tw=Math.min(270,CAP[k][0].length*13+12),tp=put(tw,42,0),xw=165,xh=Math.ceil(
 var specs=[[rr(180,198),1.08,1,rr(-4,4)],[rr(132,150),1,1,rr(-8,8)],[rr(120,138),1.14,0,rr(-8,8)]];
 if(FOUR[k])specs.push([rr(112,128),1.03,0,rr(-9,9)]);
 specs.forEach(function(s,i){var w=s[0],h=(w-14)*s[1]+(s[2]?33:14),p=put(w,h,.04,22);ph.push([p[0],p[1],w,h]);
-el('card',k,p[0],p[1],s[3],'<div class="mat'+(s[2]?' pl':'')+'"><div class="photo" style="aspect-ratio:1/'+s[1]+'">your photo here</div>'+(!s[2]&&g()<.6?'<i class="pc a"></i><i class="pc b"></i>':'')+'</div>','width:'+w+'px');
+el('card card-'+i,k,p[0],p[1],s[3],'<div class="mat'+(s[2]?' pl':'')+'"><div class="photo" style="aspect-ratio:1/'+s[1]+'">your photo here</div>'+(!s[2]&&g()<.6?'<i class="pc a"></i><i class="pc b"></i>':'')+'</div>','width:'+w+'px');
 if(i<2||(FOUR[k]&&i==3))el('tp',k,p[0]+w/2-36+rr(-14,14),p[1]-11,rr(-10,10),'','width:'+rr(62,78)+'px;background-color:'+pick(TAPE))});
 el('ttl',k,tp[0],tp[1],rr(-3,3),CAP[k][0]);
 el('txt',k,xp[0],xp[1],rr(-2,2),CAP[k][1],'width:'+xw+'px');
@@ -434,7 +435,7 @@ for(tr=0;tr<16;tr++){q=ph[Math.floor(g()*ph.length)];cx2=q[0]+(g()<.5?-sz*.35:q[
 boxes.push([x,y,sz,hh]);
 if(k!==1)el(cls,k,x,y,rr(-14,14),html,'width:'+sz+'px;height:'+hh+'px');
 var ticketX=x,ticketY=y,planeSpot;
-STICKERS[k].forEach(function(s){var cp=put(s[1],s[2],0);if(k===1&&s[0]==='retro-paper-airplane.png'){planeSpot=cp;cp=[ticketX,ticketY]}el('page-sticker',k,cp[0],cp[1],rr(-9,9),'<img src="assets/stickers/'+s[0]+'" alt="" decoding="async">','width:'+s[1]+'px;height:'+s[2]+'px')});
+STICKERS[k].forEach(function(s){var cp=put(s[1],s[2],0);if(k===1&&s[0]==='retro-paper-airplane.png'){planeSpot=cp;cp=[ticketX-12,ticketY]}el('page-sticker',k,cp[0],cp[1],rr(-9,9),'<img src="assets/stickers/'+s[0]+'" alt="" decoding="async">','width:'+s[1]+'px;height:'+s[2]+'px')});
 if(k===1&&planeSpot){x=planeSpot[0];y=planeSpot[1]}
 if(k===1)el(cls,k,x,y,rr(-4,4),html,'width:'+sz+'px;height:'+hh+'px');
 var q2=ph[0];el('clip',k,q2[0]+q2[2]-30,q2[1]-16,rr(0,14),sClip(),'width:20px')}
