@@ -71,6 +71,7 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 .pm{position:absolute;right:-6px;bottom:-4px;width:56px;transform:rotate(-14deg)}
 .tick{background:#efe2c4;display:grid;place-content:center;text-align:center;color:#3f4a37;-webkit-mask:radial-gradient(circle at 0 50%,#0000 6px,#000 6.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 6px,#000 6.5px) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 50%,#0000 6px,#000 6.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 6px,#000 6.5px) right/51% 100% no-repeat}
 .tick small{font:400 8px Jost,sans-serif;letter-spacing:.28em}.tick b{font:italic 600 17px/1.2 'Cormorant Garamond',Georgia,serif}.tick em{font:italic 500 12px 'Cormorant Garamond',Georgia,serif;opacity:.75}
+.cinema-ticket .tick small{font-size:0}.cinema-ticket .tick small::after{content:'CINEMA · ADMIT TWO';font:400 7px Jost,sans-serif;letter-spacing:.12em}
 .bfl svg{animation:drift 6s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate(0,0) rotate(-3deg)}to{transform:translate(6px,-8px) rotate(4deg)}}
 .wg{transform-box:view-box;transform-origin:50px 42px;animation:flap 3.4s ease-in-out infinite}
@@ -380,12 +381,12 @@ PAPER=['#c3d2ba','#b4c8ac','#d1ddc8'],
 TAPE=['rgba(160,185,152,.85)','rgba(226,214,184,.88)','rgba(190,206,182,.85)'],
 FOUR={1:1,4:1,7:1},STICKERS=[
 [['paper-moth.png',86,66],['foliage-dusty-rose.png',38,76]],
-[['object-moon.png',68,69],['retro-paper-airplane.png',90,72]],
+[['retro-paper-airplane.png',76,61],['object-camera.png',82,55],['book-butterfly-page.png',34,70]],
 [['book-love-clipping.png',60,78],['foliage-olive-sprig.png',64,72]],
 [['paper-message-card.png',105,63],['retro-butterfly.png',55,62]],
 [['object-gingham-bow.png',78,72],['retro-floral-bouquet.png',55,75]],
 [['paper-mushroom.png',70,76],['foliage-pink-blossom.png',40,76]],
-[['object-ticket.png',46,76],['object-camera.png',90,61]],
+[['object-ticket.png',46,76],['object-moon.png',68,69]],
 [['paper-book-bouquet.png',105,81],['book-daisy-bouquet.png',60,71]]];
 (function(){var c=document.createElement('canvas'),x,d,i,v;c.width=c.height=140;x=c.getContext('2d');d=x.createImageData(140,140);for(i=0;i<d.data.length;i+=4){v=Math.random()<.5;d.data[i]=d.data[i+1]=d.data[i+2]=v?70:255;d.data[i+3]=Math.random()*(v?14:24)}x.putImageData(d,0,0);x.strokeStyle='rgba(110,95,65,.07)';x.lineWidth=.7;for(i=0;i<50;i++){var px=Math.random()*140,py=Math.random()*140,a=Math.random()*6.28,l=6+Math.random()*14;x.beginPath();x.moveTo(px,py);x.lineTo(px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}document.documentElement.style.setProperty('--grain','url('+c.toDataURL()+')')})();
 function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -423,12 +424,14 @@ if(i<2||(FOUR[k]&&i==3))el('tp',k,p[0]+w/2-36+rr(-14,14),p[1]-11,rr(-10,10),'','
 el('ttl',k,tp[0],tp[1],rr(-3,3),CAP[k][0]);
 el('txt',k,xp[0],xp[1],rr(-2,2),CAP[k][1],'width:'+xw+'px');
 el('notew',k,np[0],np[1],rr(-5,5),'<div class="note">'+NOTE[k]+'</div>','width:118px');
-var t=pick(['tag','tick','stamp']),q,sz,hh,html,cls,x,y,bo=9,tr,cx2,cy2,oo;
+var t=k===1?'tick':pick(['tag','tick','stamp']),q,sz,hh,html,cls,x,y,bo=9,tr,cx2,cy2,oo;
 if(t=='tag'){sz=42;hh=86;cls='tagw';html='<div class="tagk"></div><svg viewBox="0 0 44 88" aria-hidden="true"><path d="M22 17C0 -6 50 -14 36 7" stroke="#6f8a69" stroke-width="1.5" fill="none"/></svg>'}else if(t=='tick'){sz=120;hh=54;cls='tickw';html='<div class="tick"><small>ADMIT TWO</small><b>12 · 27 · 2026</b><em>Judylyn &amp; Bryan</em></div>'}else{sz=62;hh=76;cls='stw';html='<div class="stamp" style="clip-path:'+poly(62,76,'perf',0)+'"><div class="si"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36C20 24 22 14 30 6C32 20 28 30 20 36ZM20 36C18 26 12 18 6 14C6 26 12 32 20 36Z" fill="none" stroke="#4a5f48" stroke-width="1.3"/></svg><b>J &amp; B</b></div></div>'}
-for(tr=0;tr<16;tr++){q=ph[Math.floor(g()*ph.length)];cx2=q[0]+(g()<.5?-sz*.35:q[2]-sz*.65);cy2=q[1]+(g()<.5?-hh*.35:q[3]-hh*.65);cx2=Math.max(X0+6,Math.min(X1-sz-6,cx2));cy2=Math.max(Y0+6,Math.min(Y1-hh-6,cy2));oo=Math.max(ov(cx2,cy2,sz,hh,[tp[0],tp[1],tw,42]),ov(cx2,cy2,sz,hh,[xp[0],xp[1],xw,xh]),ov(cx2,cy2,sz,hh,[np[0],np[1],118,58]));if(oo<bo){bo=oo;x=cx2;y=cy2}}
+if(k===1)cls+=' cinema-ticket';
+for(tr=0;tr<16;tr++){q=ph[Math.floor(g()*ph.length)];cx2=q[0]+(g()<.5?-sz*.35:q[2]-sz*.65);cy2=q[1]+(g()<.5?-hh*.35:q[3]-hh*.65);cx2=Math.max(X0+6,Math.min(X1-sz-6,cx2));cy2=Math.max(Y0+6,Math.min(Y1-hh-6,cy2));oo=Math.max(ov(cx2,cy2,sz,hh,[tp[0],tp[1],tw,42]),ov(cx2,cy2,sz,hh,[xp[0],xp[1],xw,xh]),ov(cx2,cy2,sz,hh,[np[0],np[1],118,58]));if(oo<bo){bo=oo;x=cx2;y=cy2}}if(k===1){x=cx-sz/2;y=Y1-hh-30}
 boxes.push([x,y,sz,hh]);
-el(cls,k,x,y,rr(-14,14),html,'width:'+sz+'px;height:'+hh+'px');
+if(k!==1)el(cls,k,x,y,rr(-14,14),html,'width:'+sz+'px;height:'+hh+'px');
 STICKERS[k].forEach(function(s){var cp=put(s[1],s[2],0);el('page-sticker',k,cp[0],cp[1],rr(-9,9),'<img src="assets/stickers/'+s[0]+'" alt="" decoding="async">','width:'+s[1]+'px;height:'+s[2]+'px')});
+if(k===1)el(cls,k,x,y,rr(-4,4),html,'width:'+sz+'px;height:'+hh+'px');
 var q2=ph[0];el('clip',k,q2[0]+q2[2]-30,q2[1]-16,rr(0,14),sClip(),'width:20px')}
 Cc.forEach(function(c,k){page(k,c[0],c[1])});
 var its=[].slice.call(m.querySelectorAll('.it'));
