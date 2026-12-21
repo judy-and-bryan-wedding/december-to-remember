@@ -121,8 +121,9 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 .story-cutout svg{display:block;width:78%;height:78%;overflow:visible}
 .page-sticker{z-index:4;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(57,47,27,.2)) drop-shadow(0 7px 8px rgba(57,47,27,.12))}
 .page-sticker img{display:block;width:100%;height:100%;object-fit:contain}
-.card-0[data-k="0"],.card-1[data-k="0"]{--r:0deg!important;margin-top:-18px}
-.card-2[data-k="0"]{--r:0deg!important;width:155px!important;margin-top:-14px}
+.card-0[data-k="0"],.card-1[data-k="0"]{--r:0deg!important;margin-top:-42px}
+.card-2[data-k="0"]{--r:0deg!important;width:155px!important;margin-top:-30px}
+.txt[data-k="0"]{margin-left:85px}
 .card[data-k="1"]{--r:0deg!important}
 .card-0[data-k="1"]{margin-left:-12px}
 .ttl[data-k="1"]{margin-left:24px}
@@ -429,7 +430,7 @@ el('card card-'+i,k,p[0],p[1],s[3],'<div class="mat'+(s[2]?' pl':'')+'"><div cla
 if(i<2||(FOUR[k]&&i==3))el('tp',k,p[0]+w/2-36+rr(-14,14),p[1]-11,rr(-10,10),'','width:'+rr(62,78)+'px;background-color:'+pick(TAPE))});
 el('ttl',k,tp[0],tp[1],rr(-3,3),CAP[k][0]);
 el('txt',k,xp[0],xp[1],rr(-2,2),CAP[k][1],'width:'+xw+'px');
-if(k!==1)el('notew',k,np[0],np[1],rr(-5,5),'<div class="note">'+NOTE[k]+'</div>','width:118px');
+if(k!==0&&k!==1)el('notew',k,np[0],np[1],rr(-5,5),'<div class="note">'+NOTE[k]+'</div>','width:118px');
 var t=k===1?'tick':pick(['tag','tick','stamp']),q,sz,hh,html,cls,x,y,bo=9,tr,cx2,cy2,oo;
 if(t=='tag'){sz=42;hh=86;cls='tagw';html='<div class="tagk"></div><svg viewBox="0 0 44 88" aria-hidden="true"><path d="M22 17C0 -6 50 -14 36 7" stroke="#6f8a69" stroke-width="1.5" fill="none"/></svg>'}else if(t=='tick'){sz=120;hh=54;cls='tickw';html='<div class="tick"><small>ADMIT TWO</small><b>12 · 27 · 2026</b><em>Judylyn &amp; Bryan</em></div>'}else{sz=62;hh=76;cls='stw';html='<div class="stamp" style="clip-path:'+poly(62,76,'perf',0)+'"><div class="si"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36C20 24 22 14 30 6C32 20 28 30 20 36ZM20 36C18 26 12 18 6 14C6 26 12 32 20 36Z" fill="none" stroke="#4a5f48" stroke-width="1.3"/></svg><b>J &amp; B</b></div></div>'}
 if(k===1)cls+=' cinema-ticket';
