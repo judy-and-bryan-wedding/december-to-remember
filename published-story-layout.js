@@ -1868,7 +1868,8 @@ window.publishedStoryLayout = {
       "source": "8:Photo:3",
       "left": 2023,
       "top": 2078.1,
-      "page": 8
+      "page": 8,
+      "photo": ["DSC00261.jpg", "Judylyn and Bryan smiling face to face"]
     },
     "removed": false
   },

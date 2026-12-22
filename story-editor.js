@@ -252,6 +252,12 @@
     const source = items.get(placement.source);
     if (!source || source.added || !chapters[placement.page]) return;
     const item = source.item.cloneNode(true);
+    const photo = placement.photo || published[key]?.placement?.photo;
+    const image = item.querySelector('.photo img');
+    if (image && Array.isArray(photo) && /^DSC\d+\.jpg$/.test(photo[0])) {
+      image.src = 'assets/story-photos/' + photo[0];
+      image.alt = photo[1] || '';
+    }
     item.classList.remove('hid', 'editor-active', 'editor-selected');
     // A photo's corners stay attached to the duplicate photo.
     for (const child of item.querySelectorAll('[data-editor-key]')) {
