@@ -314,7 +314,7 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.petals{display:none}.music-disc,.music-player.is-playing .music-disc,.music-player.is-playing .music-eq i,.music-player.is-playing .music-notes i,.music-disc-button.is-shining .music-disc-glint,.music-disc-button.is-shining .music-disc-label{animation:none}.music-notes{display:none}.music-panel{transition:none}}
 .editor-active{pointer-events:auto;touch-action:none;cursor:grab}
 .editor-active:active{cursor:grabbing}
-.editor-active:not(.hid){transform:rotate(var(--editor-tilt,0deg))}
+.story-layout-item:not(.hid){transform:rotate(var(--editor-tilt,0deg))}
 .it.editor-selected{outline:2px dashed #375b9c;outline-offset:3px}
 .pc.editor-selected{background:#375b9c}
 .it.tp.editor-selected{background-color:#7c9ac9!important}
@@ -526,6 +526,7 @@ f();setInterval(f,1000)})();
 <script src="seating.js?v=11"></script>
 <script src="music.js?v=11"></script>
 <script type="module" src="gallery.js"></script>
-<script src="story-editor.js?v=ten-pages" defer></script>
+<script src="published-story-layout.js?v=1" defer></script>
+<script src="story-editor.js?v=published-layout" defer></script>
 </body>
 </html>

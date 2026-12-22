@@ -1,5 +1,6 @@
 (() => {
-  if (new URLSearchParams(location.search).get('edit') !== 'story') return;
+  const editorMode = new URLSearchParams(location.search).get('edit') === 'story';
+  const published = window.publishedStoryLayout || {};
 
   const map = document.getElementById('map');
   const pageNumber = document.getElementById('pg');
@@ -35,9 +36,13 @@
       Array.from({ length: end - start + 1 }, (_, i) =>
         prefix + '-' + String(i + start).padStart(2, '0')))
   ];
-  let edits;
-  try { edits = JSON.parse(localStorage.getItem(storageKey)) || {}; }
-  catch { edits = {}; }
+  let edits = structuredClone(published);
+  if (editorMode) {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved) edits = JSON.parse(saved) || edits;
+    } catch { /* Use the published layout if browser storage is unavailable. */ }
+  }
 
   const panel = document.createElement('form');
   panel.className = 'story-editor';
@@ -87,7 +92,7 @@
       <button type="button" data-export>Export edits</button>
       <p role="status" data-status></p>
     </details>`;
-  document.body.append(panel);
+  if (editorMode) document.body.append(panel);
   panel.addEventListener('submit', event => event.preventDefault());
 
   const fields = panel.elements;
@@ -148,7 +153,8 @@
 
   function render(entry) {
     const { x, y, size, tilt, copy, removed, flipX, flipY } = values(entry);
-    entry.item.hidden = Boolean(removed) || (entry.added && Number(entry.item.dataset.k) !== chapter);
+    entry.item.hidden = Boolean(removed) || (entry.added && entry.page !== chapter);
+    entry.item.classList.add('story-layout-item');
     entry.item.style.translate = x + 'px ' + y + 'px';
     entry.item.style.scale = (size / 100 * (flipX ? -1 : 1)) + ' ' + (size / 100 * (flipY ? -1 : 1));
     // Replace the base rotation in editor mode, including chapter-specific CSS.
@@ -271,6 +277,18 @@
     }
   }
   mountSavedItems();
+
+  if (!editorMode) {
+    const showPublishedChapter = () => {
+      chapter = chapters.indexOf(pageNumber.textContent.split(' ')[0]);
+      for (const entry of items.values()) {
+        if (edits[entry.key]) render(entry);
+      }
+    };
+    showPublishedChapter();
+    new MutationObserver(showPublishedChapter).observe(pageNumber, { childList: true });
+    return;
+  }
   for (const asset of cutouts) {
     const button = document.createElement('button');
     button.type = 'button';
