@@ -143,7 +143,6 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 .story-cutout svg{display:block;width:78%;height:78%;overflow:visible}
 .page-sticker{z-index:4;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(57,47,27,.2)) drop-shadow(0 7px 8px rgba(57,47,27,.12))}
 .page-sticker img{display:block;width:100%;height:100%;object-fit:contain}
-.page-sticker.story-sticker-pending img{visibility:hidden}
 .card-0[data-k="0"],.card-1[data-k="0"]{--r:0deg!important;margin-top:-42px}
 .card-1[data-k="0"]{margin-left:12px}
 .card-2[data-k="0"]{--r:0deg!important;width:155px!important;margin-top:-30px}
@@ -523,16 +522,15 @@ function revealStickers(k){
     if(rm||k!==n||document.querySelector('.story-editor'))return;
     var i=0;
     chapterStickers(k).forEach(function(item){
-      item.classList.remove('story-sticker-pending');
       if(item.hidden)return;
       var art=item.querySelector('img');
       if(!art)return;
       item.classList.remove('hid');
       art.animate([
-        {opacity:0,transform:'translateY(12px) scale(.86)'},
-        {opacity:1,transform:'translateY(-2px) scale(1.025)',offset:.76},
-        {opacity:1,transform:'translateY(0) scale(1)'}
-      ],{duration:420,delay:Math.min(i++*35,280),easing:'cubic-bezier(.2,.65,.3,1)',fill:'backwards'});
+        {transform:'translateY(0) scale(1)'},
+        {transform:'translateY(-4px) scale(1.025)',offset:.45},
+        {transform:'translateY(0) scale(1)'}
+      ],{duration:420,delay:Math.min(i++*35,280),easing:'cubic-bezier(.2,.65,.3,1)'});
     });
 }
 function put2(){m.style.transform=T(Cc[n][0],Cc[n][1],1);pg.textContent=RO[n]+' / '+RO[N-1]}
@@ -540,9 +538,6 @@ function go(k){
   if(busy)return;
   var f=n;
   n=(n+k+N)%N;
-  if(!rm&&!document.querySelector('.story-editor')){
-    chapterStickers(n).forEach(function(item){item.classList.add('story-sticker-pending')});
-  }
   pg.textContent=RO[n]+' / '+RO[N-1];
   if(rm){put2();rev(n,0);return}
   busy=true;
@@ -571,6 +566,6 @@ f();setInterval(f,1000)})();
 <script src="music.js?v=11"></script>
 <script type="module" src="gallery.js"></script>
 <script src="published-story-layout.js?v=1" defer></script>
-<script src="story-editor.js?v=published-layout" defer></script>
+<script src="story-editor.js?v=continuous-chapters" defer></script>
 </body>
 </html>

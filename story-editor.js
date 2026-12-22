@@ -153,7 +153,7 @@
 
   function render(entry) {
     const { x, y, size, tilt, copy, removed, flipX, flipY } = values(entry);
-    entry.item.hidden = Boolean(removed) || (entry.added && entry.page !== chapter);
+    entry.item.hidden = Boolean(removed) || (editorMode && entry.added && entry.page !== chapter);
     entry.item.classList.add('story-layout-item');
     entry.item.style.translate = x + 'px ' + y + 'px';
     entry.item.style.scale = (size / 100 * (flipX ? -1 : 1)) + ' ' + (size / 100 * (flipY ? -1 : 1));
@@ -279,14 +279,10 @@
   mountSavedItems();
 
   if (!editorMode) {
-    const showPublishedChapter = () => {
-      chapter = chapters.indexOf(pageNumber.textContent.split(' ')[0]);
-      for (const entry of items.values()) {
-        if (edits[entry.key]) render(entry);
-      }
-    };
-    showPublishedChapter();
-    new MutationObserver(showPublishedChapter).observe(pageNumber, { childList: true });
+    for (const entry of items.values()) {
+      if (edits[entry.key]) render(entry);
+      entry.item.classList.remove('hid');
+    }
     return;
   }
   for (const asset of cutouts) {
