@@ -47,6 +47,24 @@
       <label class="story-editor-copy">Text <textarea name="copy" rows="2"></textarea></label>
       <button type="button" data-remove>Remove selected item</button>
       <button type="button" data-reset>Reset selected item</button>
+      <details>
+        <summary>Arrange and shortcuts</summary>
+        <button type="button" data-action="copy">Copy</button>
+        <button type="button" data-action="cut">Cut</button>
+        <button type="button" data-action="paste">Paste</button>
+        <button type="button" data-action="undo">Undo</button>
+        <button type="button" data-action="redo">Redo</button>
+        <button type="button" data-action="flipX">Flip horizontal</button>
+        <button type="button" data-action="flipY">Flip vertical</button>
+        <label>Align to paper
+          <select data-align>
+            <option value="">Choose alignment</option>
+            <option value="left">Left</option><option value="center">Center horizontally</option><option value="right">Right</option>
+            <option value="top">Top</option><option value="middle">Center vertically</option><option value="bottom">Bottom</option>
+          </select>
+        </label>
+        <p>Ctrl / Cmd + C, X, V, Z. Redo with Ctrl / Cmd + Shift + Z or Ctrl + Y. Delete removes the selected item.</p>
+      </details>
       <details class="story-cutout-drawer">
         <summary>Cutout drawer</summary>
         <label>Collection <select data-cutout-group></select></label>
@@ -78,6 +96,9 @@
   let selected;
   let drag;
   let chapter;
+  let clipboard;
+  const undoStack = [];
+  const redoStack = [];
 
   for (const item of map.querySelectorAll('.it[data-k], .card .pc')) {
     // Some decorations are intentionally hidden in the published chapter.
@@ -112,10 +133,10 @@
   }
 
   function render(entry) {
-    const { x, y, size, tilt, copy, removed } = values(entry);
+    const { x, y, size, tilt, copy, removed, flipX, flipY } = values(entry);
     entry.item.hidden = Boolean(removed) || (entry.added && Number(entry.item.dataset.k) !== chapter);
     entry.item.style.translate = x + 'px ' + y + 'px';
-    entry.item.style.scale = String(size / 100);
+    entry.item.style.scale = (size / 100 * (flipX ? -1 : 1)) + ' ' + (size / 100 * (flipY ? -1 : 1));
     // Replace the base rotation in editor mode, including chapter-specific CSS.
     entry.item.style.setProperty('--editor-tilt', tilt + 'deg');
     if (entry.copy) entry.copy.textContent = copy;
@@ -128,6 +149,31 @@
     } catch {
       status.textContent = 'Browser storage is unavailable. Export to keep your edits.';
     }
+  }
+
+  function record(before) {
+    const current = JSON.stringify(edits);
+    if (before === current) return;
+    before ??= current;
+    undoStack.push(before);
+    if (undoStack.length > 100) undoStack.shift();
+    redoStack.length = 0;
+  }
+
+  function restoreHistory(from, to) {
+    if (!from.length) return;
+    const key = selected?.key;
+    to.push(JSON.stringify(edits));
+    edits = JSON.parse(from.pop());
+    for (const entry of items.values()) {
+      if (!entry.added) continue;
+      entry.item.remove();
+      items.delete(entry.key);
+    }
+    mountSavedItems();
+    updateChapter(key);
+    for (const entry of items.values()) render(entry);
+    save();
   }
 
   function select(entry) {
@@ -152,7 +198,8 @@
       if (entry.added) render(entry);
       if (active) itemList.add(new Option(entry.label + (values(entry).removed ? ' (removed)' : ''), entry.key));
     }
-    select(items.get(preferredKey || itemList.value));
+    const preferred = items.get(preferredKey);
+    select(preferred?.page === chapter ? preferred : items.get(itemList.value));
   }
 
   function cutoutName(asset) {
@@ -180,9 +227,35 @@
       original: { x: 0, y: 0, size: 100, tilt: 0 } });
   }
 
-  for (const [key, edit] of Object.entries(edits)) {
-    if (edit?.placement) mountCutout(key, edit.placement);
+  function mountCopy(key, placement) {
+    const source = items.get(placement.source);
+    if (!source || source.added || !chapters[placement.page]) return;
+    const item = source.item.cloneNode(true);
+    item.classList.remove('hid', 'editor-active', 'editor-selected');
+    // A photo's corners stay attached to the duplicate photo.
+    for (const child of item.querySelectorAll('[data-editor-key]')) {
+      child.removeAttribute('data-editor-key');
+      child.classList.remove('editor-active', 'editor-selected');
+    }
+    item.classList.add('it');
+    item.dataset.k = placement.page;
+    item.dataset.editorKey = key;
+    item.style.setProperty('--x', placement.left + 'px');
+    item.style.setProperty('--y', placement.top + 'px');
+    if (item.matches('.pc')) item.style.cssText += ';left:var(--x);top:var(--y);right:auto;bottom:auto';
+    map.append(item);
+    const copy = source.copy === source.item ? item : item.querySelector('.note');
+    items.set(key, { key, item, copy, page: placement.page, added: true, label: source.label + ' copy',
+      original: source.original });
   }
+
+  function mountSavedItems() {
+    for (const [key, edit] of Object.entries(edits)) {
+      if (edit?.placement?.source) mountCopy(key, edit.placement);
+      else if (edit?.placement) mountCutout(key, edit.placement);
+    }
+  }
+  mountSavedItems();
   for (const asset of cutouts) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -200,6 +273,7 @@
       const top = parseFloat(paper.style.getPropertyValue('--y')) + paper.offsetHeight / 2 - 40;
       const key = 'cutout:' + Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
       const placement = { asset, page: chapter, left, top };
+      record();
       edits[key] = { placement };
       mountCutout(key, placement);
       updateChapter(key);
@@ -219,24 +293,30 @@
     if (!selected || field === itemList) return;
     const value = field === fields.copy ? field.value : field.valueAsNumber;
     if (field !== fields.copy && (!Number.isFinite(value) || !field.validity.valid)) return;
+    record();
     edits[selected.key] = { ...edits[selected.key], [field.name]: value };
     render(selected);
     save();
   });
 
+  function parentTransform(item) {
+    let transform = new DOMMatrixReadOnly(getComputedStyle(map).transform);
+    if (item.parentElement !== map && item.matches('.pc')) {
+      const photo = getComputedStyle(item.closest('.card'));
+      transform = transform.multiply(new DOMMatrixReadOnly(photo.transform))
+        .scale(...(photo.scale === 'none' ? [1, 1] : photo.scale.split(' ').map(Number)));
+    }
+    return transform;
+  }
+
   map.addEventListener('pointerdown', event => {
     const item = event.target.closest('.editor-active');
     if (!item || event.button !== 0) return;
     select(items.get(item.dataset.editorKey));
-    let transform = new DOMMatrixReadOnly(getComputedStyle(map).transform);
-    if (item.matches('.pc')) {
-      const photo = getComputedStyle(item.closest('.card'));
-      transform = transform.multiply(new DOMMatrixReadOnly(photo.transform))
-        .scale(parseFloat(photo.scale) || 1);
-    }
     drag = { entry: selected, id: event.pointerId, start: values(selected),
-      x: event.clientX, y: event.clientY, inverse: transform.inverse() };
+      x: event.clientX, y: event.clientY, inverse: parentTransform(item).inverse(), before: JSON.stringify(edits) };
     item.setPointerCapture(event.pointerId);
+    document.activeElement?.blur();
     event.preventDefault();
   });
   map.addEventListener('pointermove', event => {
@@ -254,6 +334,7 @@
   });
   function finishDrag(event) {
     if (drag?.id !== event.pointerId) return;
+    record(drag.before);
     drag = null;
     save();
   }
@@ -262,6 +343,7 @@
 
   panel.querySelector('[data-reset]').addEventListener('click', () => {
     if (!selected) return;
+    record();
     if (selected.added) edits[selected.key] = { placement: edits[selected.key].placement };
     else delete edits[selected.key];
     render(selected);
@@ -270,10 +352,100 @@
   });
   removeButton.addEventListener('click', () => {
     if (!selected) return;
+    record();
     edits[selected.key] = { ...edits[selected.key], removed: !values(selected).removed };
     render(selected);
     updateChapter(selected.key);
     save();
+  });
+
+  function paperPosition(page) {
+    const paper = map.querySelector('.scrap[data-k="' + page + '"]');
+    return paper && {
+      element: paper,
+      x: parseFloat(paper.style.getPropertyValue('--x')),
+      y: parseFloat(paper.style.getPropertyValue('--y'))
+    };
+  }
+
+  function moveOrFlip(changes) {
+    if (!selected || values(selected).removed) return;
+    record();
+    edits[selected.key] = { ...edits[selected.key], ...changes };
+    render(selected);
+    select(selected);
+    save();
+  }
+
+  function act(action) {
+    if (action === 'undo') return restoreHistory(undoStack, redoStack);
+    if (action === 'redo') return restoreHistory(redoStack, undoStack);
+    if (action === 'paste') {
+      const paper = paperPosition(chapter);
+      if (!clipboard || !paper) return;
+      const { placement, settings } = clipboard;
+      const key = 'copy:' + Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
+      const destination = { ...placement, page: chapter,
+        left: paper.x + placement.left + 12, top: paper.y + placement.top + 12 };
+      record();
+      edits[key] = { ...settings, placement: destination, removed: false };
+      if (destination.source) mountCopy(key, destination);
+      else mountCutout(key, destination);
+      updateChapter(key);
+      save();
+      return;
+    }
+    if (!selected || values(selected).removed) return;
+    if (action === 'delete') return removeButton.click();
+    if (action === 'flipX' || action === 'flipY') return moveOrFlip({ [action]: !values(selected)[action] });
+    const paper = paperPosition(chapter);
+    if (!paper) return;
+    const current = values(selected);
+    const { placement, ...settings } = current;
+    const parent = selected.item.parentElement;
+    const base = parent === map ? selected.item : parent.closest('.it');
+    const left = parseFloat(base.style.getPropertyValue('--x')) + (base === selected.item ? 0 : selected.item.offsetLeft);
+    const top = parseFloat(base.style.getPropertyValue('--y')) + (base === selected.item ? 0 : selected.item.offsetTop);
+    clipboard = {
+      placement: { ...placement, source: placement?.source || (placement?.asset ? undefined : selected.key),
+        left: left - paper.x, top: top - paper.y },
+      settings
+    };
+    if (action === 'cut') removeButton.click();
+    else status.textContent = 'Copied. Paste on this or another chapter.';
+  }
+
+  for (const button of panel.querySelectorAll('[data-action]')) {
+    button.addEventListener('click', () => act(button.dataset.action));
+  }
+
+  panel.querySelector('[data-align]').addEventListener('change', event => {
+    const mode = event.target.value;
+    event.target.value = '';
+    const paper = paperPosition(chapter);
+    if (!mode || !selected || values(selected).removed || !paper || paper.element === selected.item) return;
+    const target = paper.element.getBoundingClientRect();
+    const bounds = selected.item.getBoundingClientRect();
+    if (!target.width || !bounds.width) return;
+    const dx = { left: target.left - bounds.left, center: (target.left + target.right - bounds.left - bounds.right) / 2,
+      right: target.right - bounds.right }[mode] ?? 0;
+    const dy = { top: target.top - bounds.top, middle: (target.top + target.bottom - bounds.top - bounds.bottom) / 2,
+      bottom: target.bottom - bounds.bottom }[mode] ?? 0;
+    const current = values(selected);
+    const delta = new DOMPoint(dx, dy, 0, 0).matrixTransform(parentTransform(selected.item).inverse());
+    moveOrFlip({ x: Math.round(current.x + delta.x), y: Math.round(current.y + delta.y) });
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.altKey || event.target.closest?.('input,textarea,[contenteditable]')) return;
+    const key = event.key.toLowerCase();
+    const modifier = event.ctrlKey || event.metaKey;
+    const action = modifier
+      ? ({ c: 'copy', x: 'cut', v: 'paste', z: event.shiftKey ? 'redo' : 'undo', y: 'redo' })[key]
+      : key === 'delete' ? 'delete' : null;
+    if (!action) return;
+    event.preventDefault();
+    act(action);
   });
   panel.querySelector('[data-export]').addEventListener('click', () => {
     const file = new Blob([JSON.stringify(edits, null, 2)], { type: 'application/json' });
