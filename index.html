@@ -312,6 +312,19 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 @media(max-width:600px){.petals b:nth-child(n+13){display:none}.pages #story .pn{right:54px}.pn button{padding:10px 18px}.music-player{right:10px;right:max(10px,env(safe-area-inset-right));bottom:10px;bottom:max(10px,env(safe-area-inset-bottom))}.it.hid{opacity:1;visibility:visible;transform:rotate(var(--r,0deg))}}
 @media(max-width:360px){.hero{padding:20px 18px 28px}.mono{width:min(46vw,165px);margin-bottom:4px}.kick{margin-bottom:10px}.vow{margin:16px 0 10px;font-size:22px}.date{margin-bottom:20px;font-size:18px}.count{padding:14px 0}.u span{margin-top:5px;font-size:13px}.tag{margin-top:20px;font-size:15px}.btn{margin-top:16px;padding:12px 32px}.cal{margin-top:10px}.pages #story h2{font-size:42px}.pages #story .pn{right:52px;gap:8px}.pn button{padding:9px 14px;font-size:17px}.upload-drop{padding-inline:18px}.seat-panel{padding:22px 18px}.venue-head{gap:8px}.view-all{padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.petals{display:none}.music-disc,.music-player.is-playing .music-disc,.music-player.is-playing .music-eq i,.music-player.is-playing .music-notes i,.music-disc-button.is-shining .music-disc-glint,.music-disc-button.is-shining .music-disc-label{animation:none}.music-notes{display:none}.music-panel{transition:none}}
+.it.editor-active{pointer-events:auto;touch-action:none;cursor:grab}
+.it.editor-active:active{cursor:grabbing}
+.it.editor-active:not(.hid){transform:rotate(var(--editor-tilt,0deg))}
+.it.editor-selected{outline:2px dashed #375b9c;outline-offset:3px;z-index:8}
+.story-editor{position:fixed;z-index:40;top:64px;right:8px;width:min(260px,calc(100vw - 16px));margin:0;padding:10px;color:#243828;background:#fffdf4;border:1px solid #849780;border-radius:8px;box-shadow:0 3px 14px #26322533;text-align:left;font:13px/1.35 system-ui,sans-serif}
+.story-editor summary{cursor:pointer;font-weight:700}
+.story-editor p{font:inherit;margin:6px 0}
+.story-editor [data-status]:empty{display:none}
+.story-editor label:not([hidden]){display:grid;gap:2px;margin:4px 0}
+.story-editor-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.story-editor input,.story-editor select,.story-editor textarea{width:100%;min-width:0;font:inherit}
+.story-editor button{margin:4px 3px 0 0;font:inherit}
+@media(max-width:650px){.story-editor{top:auto;bottom:70px}}
 </style>
 </head>
 <body>
@@ -502,5 +515,6 @@ f();setInterval(f,1000)})();
 <script src="seating.js?v=11"></script>
 <script src="music.js?v=11"></script>
 <script type="module" src="gallery.js"></script>
+<script src="story-editor.js" defer></script>
 </body>
 </html>
