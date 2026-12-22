@@ -49,7 +49,7 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 .pages #story{position:relative;max-width:none;height:calc(100svh - 56px);min-height:600px;padding:0;overflow:hidden}
 .board{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;overscroll-behavior:auto;contain:layout paint;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),#f3ecdd}
 .board::before{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(#f3ecdd,rgba(243,236,221,0) 130px),radial-gradient(120% 90% at 50% 50%,transparent 62%,rgba(70,55,28,.2))}
-.map{position:absolute;left:0;top:0;width:2400px;height:3000px;transform-origin:0 0;will-change:transform;backface-visibility:hidden;pointer-events:none}
+.map{position:absolute;left:0;top:0;width:2400px;height:3300px;transform-origin:0 0;will-change:transform;backface-visibility:hidden;pointer-events:none}
 .trail{position:absolute;inset:0;width:100%;height:100%}
 .it{position:absolute;left:var(--x);top:var(--y);transform:rotate(var(--r,0deg));filter:drop-shadow(0 1px 1px rgba(70,55,30,.28)) drop-shadow(0 7px 10px rgba(70,55,30,.18));transition:opacity .7s ease,transform 1s cubic-bezier(.2,.9,.3,1.15)}
 .it.hid{opacity:0;transform:translateY(-46px) rotate(calc(var(--r,0deg) + 8deg)) scale(1.14)}
@@ -357,7 +357,7 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 </header>
 <div class="pages">
 <section id="story"><p class="kick">The prenup journal</p><h2>Pages of us.</h2>
-  <div class="board" id="board"><span class="pg" id="pg">I / VIII</span><div class="map" id="map"></div></div>
+  <div class="board" id="board"><span class="pg" id="pg">I / X</span><div class="map" id="map"></div></div>
   <div class="pn"><button id="prev" type="button">Previous</button><button id="next" type="button">Next chapter</button></div>
 </section>
 <section id="gallery"><p class="kick">Through your eyes</p><h2>Captured with love.</h2>
@@ -429,10 +429,10 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 </div>
 <audio id="song" src="assets/song.mp3" loop preload="metadata"></audio>
 <script>
-(function(){var N=8,n=0,busy=false,b=document.getElementById('board'),m=document.getElementById('map'),pg=document.getElementById('pg'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches,
-Cc=[[340,360],[1080,300],[1810,540],[1850,1280],[1180,1430],[500,1260],[390,2070],[1220,2300]],RO=['I','II','III','IV','V','VI','VII','VIII'],
-CAP=[['The beginning','Where our story quietly began.'],['The adventure','Favorite places, films, and laughter.'],['The knowing stage','Learning the little things about us.'],['Plans & our future','Dreaming aloud about the life ahead.'],['The proposal','One question, one joyful yes.'],['Our story continues','More memories, closer to forever.'],['Still choosing us','The same love, growing every day.'],['The prenup photoshoot','One beautiful day before we say I do.']],
-NOTE=['our first chapter','let us go','knowing you','our tomorrow','she said yes!','and the story goes on','always, still','before forever'],
+(function(){var n=0,busy=false,b=document.getElementById('board'),m=document.getElementById('map'),pg=document.getElementById('pg'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches,
+Cc=[[340,360],[1080,300],[1810,540],[1850,1280],[1180,1430],[500,1260],[390,2070],[1220,2300],[1990,2240],[1700,2890]],RO=['I','II','III','IV','V','VI','VII','VIII','IX','X'],N=RO.length,
+CAP=[['The beginning','Where our story quietly began.'],['The adventure','Favorite places, films, and laughter.'],['The knowing stage','Learning the little things about us.'],['Plans & our future','Dreaming aloud about the life ahead.'],['The proposal','One question, one joyful yes.'],['Our story continues','More memories, closer to forever.'],['Still choosing us','The same love, growing every day.'],['The prenup photoshoot','One beautiful day before we say I do.'],['The wedding day','The day we say yes to forever.'],['Our next chapter','Here’s to all the memories still to come.']],
+NOTE=['our first chapter','let us go','knowing you','our tomorrow','she said yes!','and the story goes on','always, still','before forever','we do','to be continued'],
 PAPER=['#c3d2ba','#b4c8ac','#d1ddc8'],
 TAPE=['rgba(160,185,152,.85)','rgba(226,214,184,.88)','rgba(190,206,182,.85)'],
 FOUR={1:1,4:1,7:1},STICKERS=[
@@ -443,7 +443,10 @@ FOUR={1:1,4:1,7:1},STICKERS=[
 [['object-gingham-bow.png',78,72],['retro-floral-bouquet.png',55,75]],
 [['paper-mushroom.png',70,76],['foliage-pink-blossom.png',40,76]],
 [['object-ticket.png',46,76],['object-moon.png',68,69]],
-[['paper-book-bouquet.png',105,81],['book-daisy-bouquet.png',60,71]]];
+[['paper-book-bouquet.png',105,81],['book-daisy-bouquet.png',60,71]],
+[['wedding-keepsakes-04.png',83,58],['wedding-keepsakes-11.png',67,75]],
+[['kraft-envelopes.png',82,71],['paper-blue-bird.png',68,64]]];
+m.dataset.chapters=RO.join(' ');
 (function(){var c=document.createElement('canvas'),x,d,i,v;c.width=c.height=140;x=c.getContext('2d');d=x.createImageData(140,140);for(i=0;i<d.data.length;i+=4){v=Math.random()<.5;d.data[i]=d.data[i+1]=d.data[i+2]=v?70:255;d.data[i+3]=Math.random()*(v?14:24)}x.putImageData(d,0,0);x.strokeStyle='rgba(110,95,65,.07)';x.lineWidth=.7;for(i=0;i<50;i++){var px=Math.random()*140,py=Math.random()*140,a=Math.random()*6.28,l=6+Math.random()*14;x.beginPath();x.moveTo(px,py);x.lineTo(px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}document.documentElement.style.setProperty('--grain','url('+c.toDataURL()+')')})();
 function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function R(s){var x=Math.sin(s*9301+49297)*233280;return x-Math.floor(x)}
@@ -509,8 +512,8 @@ var its=[].slice.call(m.querySelectorAll('.it'));
 function S(){return Math.max(.68,Math.min(1.65,b.clientWidth/460,(b.clientHeight-150)/560))}
 function T(x,y,s){s*=S();var H=b.clientHeight;return 'translate('+(b.clientWidth/2-x*s)+'px,'+(100+(H-180)/2-(y+20)*s)+'px) scale('+s+')'}
 function rev(k,dl){its.filter(function(p){return +p.dataset.k===k}).forEach(function(p,i){setTimeout(function(){p.classList.remove('hid')},dl+i*40)})}
-function put2(){m.style.transform=T(Cc[n][0],Cc[n][1],1);pg.textContent=RO[n]+' / VIII'}
-function go(k){if(busy)return;var f=n;n=(n+k+N)%N;pg.textContent=RO[n]+' / VIII';if(rm){put2();rev(n,0);return}busy=true;var a=Cc[f],c=Cc[n],dist=Math.hypot(a[0]-c[0],a[1]-c[1]),an=m.animate([{transform:T(a[0],a[1],1)},{transform:T(c[0],c[1],1)}],{duration:Math.min(1300,Math.max(800,dist*1.1)),easing:'cubic-bezier(.45,0,.15,1)',fill:'forwards'});rev(n,Math.min(1300,Math.max(800,dist*1.1))*.55);an.onfinish=function(){m.style.transform=T(c[0],c[1],1);requestAnimationFrame(function(){an.cancel();busy=false})}}
+function put2(){m.style.transform=T(Cc[n][0],Cc[n][1],1);pg.textContent=RO[n]+' / '+RO[N-1]}
+function go(k){if(busy)return;var f=n;n=(n+k+N)%N;pg.textContent=RO[n]+' / '+RO[N-1];if(rm){put2();rev(n,0);return}busy=true;var a=Cc[f],c=Cc[n],dist=Math.hypot(a[0]-c[0],a[1]-c[1]),an=m.animate([{transform:T(a[0],a[1],1)},{transform:T(c[0],c[1],1)}],{duration:Math.min(1300,Math.max(800,dist*1.1)),easing:'cubic-bezier(.45,0,.15,1)',fill:'forwards'});rev(n,Math.min(1300,Math.max(800,dist*1.1))*.55);an.onfinish=function(){m.style.transform=T(c[0],c[1],1);requestAnimationFrame(function(){an.cancel();busy=false})}}
 put2();var vis=false;new IntersectionObserver(function(e){if(e[0].isIntersecting&&!vis){vis=true;rev(0,300)}},{threshold:.4}).observe(b);
 var lw=b.clientWidth,lh=b.clientHeight;function rz(){var w=b.clientWidth,h=b.clientHeight;if(busy||(w===lw&&Math.abs(h-lh)<80))return;lw=w;lh=h;put2()}window.addEventListener('resize',rz);window.addEventListener('orientationchange',function(){setTimeout(function(){lw=lh=0;if(!busy)put2()},250)});
 document.getElementById('prev').onclick=function(){go(-1)};document.getElementById('next').onclick=function(){go(1)}})();
@@ -523,6 +526,6 @@ f();setInterval(f,1000)})();
 <script src="seating.js?v=11"></script>
 <script src="music.js?v=11"></script>
 <script type="module" src="gallery.js"></script>
-<script src="story-editor.js?v=layers" defer></script>
+<script src="story-editor.js?v=ten-pages" defer></script>
 </body>
 </html>

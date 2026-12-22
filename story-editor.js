@@ -4,7 +4,7 @@
   const map = document.getElementById('map');
   const pageNumber = document.getElementById('pg');
   const storageKey = 'wedding-story-layout-v1';
-  const chapters = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+  const chapters = map.dataset.chapters.split(' ');
   const sheetGroups = [
     ['Music doodles', 'music-notes', 1, 12],
     ['Botanical labels', 'botanical-labels', 1, 19],
