@@ -71,13 +71,23 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 .pm{position:absolute;right:-6px;bottom:-4px;width:56px;transform:rotate(-14deg)}
 .tick{background:#efe2c4;display:grid;place-content:center;text-align:center;color:#3f4a37;-webkit-mask:radial-gradient(circle at 0 50%,#0000 6px,#000 6.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 6px,#000 6.5px) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 50%,#0000 6px,#000 6.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 6px,#000 6.5px) right/51% 100% no-repeat}
 .tick small{font:400 8px Jost,sans-serif;letter-spacing:.28em}.tick b{font:italic 600 17px/1.2 'Cormorant Garamond',Georgia,serif}.tick em{font:italic 500 12px 'Cormorant Garamond',Georgia,serif;opacity:.75}
-.cinema-ticket{--r:0deg!important;width:108px!important;height:46px!important}
-.cinema-ticket .tick{position:relative;display:block;overflow:hidden;width:100%;height:100%;padding:5px 33px 4px 8px;text-align:left;background:var(--grain),#ead6aa;color:#594326;box-shadow:inset 0 0 0 1px rgba(103,75,39,.23)}
-.cinema-ticket .tick::before{content:'';position:absolute;top:5px;right:29px;bottom:5px;border-left:1px dashed rgba(89,67,38,.5)}
-.cinema-ticket .tick::after{content:'CITY CINEMA\A ADMIT TWO\A J & B';position:absolute;top:7px;right:3px;width:24px;white-space:pre;text-align:center;font:600 4px/1.75 Jost,Arial,sans-serif;letter-spacing:.08em}
-.cinema-ticket .tick small{display:block;font-size:0}.cinema-ticket .tick small::after{content:'DEC 27  ·  4:00 PM';font:600 3.5px/1 Jost,Arial,sans-serif;letter-spacing:.09em}
-.cinema-ticket .tick b{display:block;margin:2px 0 0;font-size:0;line-height:1}.cinema-ticket .tick b::before,.cinema-ticket .tick b::after{display:block;font-family:'Special Elite','Courier New',monospace;font-weight:700;letter-spacing:.04em}.cinema-ticket .tick b::before{content:'MOVIE';font-size:8px}.cinema-ticket .tick b::after{content:'TICKET';font-size:11px}
-.cinema-ticket .tick em{display:block;font-size:0}.cinema-ticket .tick em::after{content:'JUDYLYN + BRYAN';font:600 3.5px/1 Jost,Arial,sans-serif;letter-spacing:.08em}.cinema-ticket .tick em::before{content:'';position:absolute;right:6px;bottom:5px;width:18px;height:4px;background:repeating-linear-gradient(90deg,#594326 0 1px,transparent 1px 2px,#594326 2px 3px,transparent 3px 5px)}
+.cinema-ticket{--r:0deg!important;width:128px!important;height:48px!important}
+.cinema-ticket-face{
+  display:grid;grid-template-columns:69% 31%;width:100%;height:100%;
+  background:var(--grain),#ead6aa;color:#594326;text-align:center;
+  box-shadow:inset 0 0 0 2px #ead6aa,inset 0 0 0 2.6px #aa8c5e;
+  clip-path:polygon(5% 0,95% 0,100% 13%,100% 87%,95% 100%,5% 100%,0 87%,0 13%);
+  mask:radial-gradient(circle at 69% 0,transparent 5px,#000 5.5px),
+       radial-gradient(circle at 69% 100%,transparent 5px,#000 5.5px);
+  mask-composite:intersect;
+  font:700 4px/1 Jost,Arial,sans-serif;
+}
+.cinema-ticket-main,.cinema-ticket-stub{display:grid;align-content:space-between;padding:6px 7px}
+.cinema-ticket-main strong{font:700 11px/.9 'Special Elite','Courier New',monospace;letter-spacing:.04em}
+.cinema-ticket-footer{border-top:1px solid #aa8c5e;padding-top:2px;letter-spacing:.1em}
+.cinema-ticket-stub{border-left:1px dashed #aa8c5e}
+.cinema-ticket-stub strong{font-size:5px;line-height:1.15}
+.cinema-ticket-barcode{height:4px;width:19px;margin:auto;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 2px,currentColor 2px 2.5px,transparent 2.5px 4px)}
 .bfl svg{animation:drift 6s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate(0,0) rotate(-3deg)}to{transform:translate(6px,-8px) rotate(4deg)}}
 .wg{transform-box:view-box;transform-origin:50px 42px;animation:flap 3.4s ease-in-out infinite}
@@ -449,7 +459,10 @@ el('page-sticker first-page-flower-book',k,382,510,0,'<img src="assets/stickers/
 if(k!==0&&k!==1)el('notew',k,np[0],np[1],rr(-5,5),'<div class="note">'+NOTE[k]+'</div>','width:118px');
 var t=k===1?'tick':pick(['tag','tick','stamp']),q,sz,hh,html,cls,x,y,bo=9,tr,cx2,cy2,oo;
 if(t=='tag'){sz=42;hh=86;cls='tagw';html='<div class="tagk"></div><svg viewBox="0 0 44 88" aria-hidden="true"><path d="M22 17C0 -6 50 -14 36 7" stroke="#6f8a69" stroke-width="1.5" fill="none"/></svg>'}else if(t=='tick'){sz=120;hh=54;cls='tickw';html='<div class="tick"><small>ADMIT TWO</small><b>12 · 27 · 2026</b><em>Judylyn &amp; Bryan</em></div>'}else{sz=62;hh=76;cls='stw';html='<div class="stamp" style="clip-path:'+poly(62,76,'perf',0)+'"><div class="si"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36C20 24 22 14 30 6C32 20 28 30 20 36ZM20 36C18 26 12 18 6 14C6 26 12 32 20 36Z" fill="none" stroke="#4a5f48" stroke-width="1.3"/></svg><b>J &amp; B</b></div></div>'}
-if(k===1)cls+=' cinema-ticket';
+if(k===1){
+  cls+=' cinema-ticket';
+  html='<div class="cinema-ticket-face"><div class="cinema-ticket-main"><span>DEC 27 ★ 4:00 PM</span><strong>MOVIE<br>TICKET</strong><span class="cinema-ticket-footer">JUDYLYN · BRYAN</span></div><div class="cinema-ticket-stub"><span>CITY CINEMA</span><strong>ADMIT<br>TWO</strong><span class="cinema-ticket-barcode" aria-hidden="true"></span></div></div>';
+}
 for(tr=0;tr<16;tr++){q=ph[Math.floor(g()*ph.length)];cx2=q[0]+(g()<.5?-sz*.35:q[2]-sz*.65);cy2=q[1]+(g()<.5?-hh*.35:q[3]-hh*.65);cx2=Math.max(X0+6,Math.min(X1-sz-6,cx2));cy2=Math.max(Y0+6,Math.min(Y1-hh-6,cy2));oo=Math.max(ov(cx2,cy2,sz,hh,[tp[0],tp[1],tw,42]),ov(cx2,cy2,sz,hh,[xp[0],xp[1],xw,xh]),ov(cx2,cy2,sz,hh,[np[0],np[1],118,58]));if(oo<bo){bo=oo;x=cx2;y=cy2}}if(k===1){x=cx-sz/2;y=Y1-hh-30}
 boxes.push([x,y,sz,hh]);
 if(k!==1)el(cls,k,x,y,rr(-14,14),html,'width:'+sz+'px;height:'+hh+'px');
