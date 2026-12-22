@@ -6,6 +6,9 @@
   const storageKey = 'wedding-story-layout-v1';
   const chapters = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
   const sheetGroups = [
+    ['Wedding keepsakes', 'wedding-keepsakes', 1, 11],
+    ['Love notes', 'love-notes', 1, 31],
+    ['Vintage heirlooms', 'heirloom-grid', 1, 49],
     ['Paper clippings', 'booklover-paper-collage', 1, 49],
     ['Pressed foliage', 'foliage-design-elements', 1, 22],
     ['Vintage objects', 'vintage-object-stickers', 1, 19],
