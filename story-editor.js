@@ -6,6 +6,11 @@
   const storageKey = 'wedding-story-layout-v1';
   const chapters = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
   const sheetGroups = [
+    ['Music doodles', 'music-notes', 1, 12],
+    ['Botanical labels', 'botanical-labels', 1, 19],
+    ['Botanical papers', 'botanical-papers', 1, 11],
+    ['Doodle hearts', 'doodle-hearts', 1, 45],
+    ['Torn ephemera', 'torn-ephemera', 1, 11],
     ['Wedding keepsakes', 'wedding-keepsakes', 1, 11],
     ['Love notes', 'love-notes', 1, 31],
     ['Vintage heirlooms', 'heirloom-grid', 1, 49],
@@ -59,6 +64,12 @@
         <button type="button" data-action="redo">Redo</button>
         <button type="button" data-action="flipX">Flip horizontal</button>
         <button type="button" data-action="flipY">Flip vertical</button>
+        <div role="group" aria-label="Layer order">
+          <button type="button" data-layer="forward">Bring forward</button>
+          <button type="button" data-layer="backward">Send backward</button>
+          <button type="button" data-layer="front">Bring to front</button>
+          <button type="button" data-layer="back">Send to back</button>
+        </div>
         <label>Align to paper
           <select data-align>
             <option value="">Choose alignment</option>
@@ -142,6 +153,7 @@
     entry.item.style.scale = (size / 100 * (flipX ? -1 : 1)) + ' ' + (size / 100 * (flipY ? -1 : 1));
     // Replace the base rotation in editor mode, including chapter-specific CSS.
     entry.item.style.setProperty('--editor-tilt', tilt + 'deg');
+    entry.item.style.zIndex = Number.isInteger(edits[entry.key]?.layer) ? edits[entry.key].layer : '';
     if (entry.copy) entry.copy.textContent = copy;
   }
 
@@ -405,6 +417,7 @@
     if (!paper) return;
     const current = values(selected);
     const { placement, ...settings } = current;
+    delete settings.layer;
     const parent = selected.item.parentElement;
     const base = parent === map ? selected.item : parent.closest('.it');
     const left = parseFloat(base.style.getPropertyValue('--x')) + (base === selected.item ? 0 : selected.item.offsetLeft);
@@ -420,6 +433,39 @@
 
   for (const button of panel.querySelectorAll('[data-action]')) {
     button.addEventListener('click', () => act(button.dataset.action));
+  }
+
+  function layerSelected(direction) {
+    if (!selected || values(selected).removed) return;
+    const peers = [...items.values()].filter(entry =>
+      entry.page === chapter && entry.item.parentElement === selected.item.parentElement);
+    const stack = peers.map(entry => ({
+      entry,
+      layer: Number.parseInt(getComputedStyle(entry.item).zIndex, 10) || 0
+    })).sort((a, b) => a.layer - b.layer).map(({ entry }) => entry);
+    const visible = stack.filter(entry => !values(entry).removed);
+    const index = visible.indexOf(selected);
+    const destination = {
+      forward: visible[index + 1],
+      backward: visible[index - 1],
+      front: visible.at(-1),
+      back: visible[0]
+    }[direction];
+    if (!destination || destination === selected) return;
+    const target = stack.indexOf(destination);
+    stack.splice(stack.indexOf(selected), 1);
+    stack.splice(target, 0, selected);
+    record();
+    stack.forEach((entry, layer) => {
+      edits[entry.key] = { ...edits[entry.key], layer };
+      render(entry);
+    });
+    save();
+    status.textContent = 'Layer order saved in this browser.';
+  }
+
+  for (const button of panel.querySelectorAll('[data-layer]')) {
+    button.addEventListener('click', () => layerSelected(button.dataset.layer));
   }
 
   panel.querySelector('[data-align]').addEventListener('change', event => {
