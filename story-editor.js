@@ -11,7 +11,10 @@
     'flower-book-transparent', 'retro-butterfly', 'retro-floral-bouquet',
     'paper-mushroom', 'paper-moth', 'paper-message-card', 'paper-book-bouquet',
     'foliage-pink-blossom', 'foliage-olive-sprig', 'foliage-dusty-rose',
-    'book-love-clipping', 'book-daisy-bouquet', 'book-butterfly-page'
+    'book-love-clipping', 'book-daisy-bouquet', 'book-butterfly-page',
+    'antique-clock', 'vintage-cassette', 'brass-key', 'kraft-envelopes',
+    'potted-succulents', 'ivory-candles', 'paper-blue-bird', 'botanical-stamp',
+    'paintbrush-jar'
   ];
   let edits;
   try { edits = JSON.parse(localStorage.getItem(storageKey)) || {}; }
