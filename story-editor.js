@@ -5,6 +5,14 @@
   const pageNumber = document.getElementById('pg');
   const storageKey = 'wedding-story-layout-v1';
   const chapters = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+  const sheetGroups = [
+    ['Paper clippings', 'booklover-paper-collage', 1, 49],
+    ['Pressed foliage', 'foliage-design-elements', 1, 22],
+    ['Vintage objects', 'vintage-object-stickers', 1, 19],
+    ['Floral paper craft', 'vintage-paper-craft-collage', 1, 17],
+    ['Retro scrapbook', 'vintage-retro-scrapbook-stickers', 7, 23],
+    ['Antique keepsakes', 'antique-ephemera', 1, 16]
+  ];
   const cutouts = [
     'retro-paper-airplane', 'object-camera', 'object-ticket', 'object-moon',
     'object-gingham-bow', 'newspaper-heart-transparent', 'vintage-cats-transparent',
@@ -14,7 +22,10 @@
     'book-love-clipping', 'book-daisy-bouquet', 'book-butterfly-page',
     'antique-clock', 'vintage-cassette', 'brass-key', 'kraft-envelopes',
     'potted-succulents', 'ivory-candles', 'paper-blue-bird', 'botanical-stamp',
-    'paintbrush-jar'
+    'paintbrush-jar',
+    ...sheetGroups.flatMap(([, prefix, start, end]) =>
+      Array.from({ length: end - start + 1 }, (_, i) =>
+        prefix + '-' + String(i + start).padStart(2, '0')))
   ];
   let edits;
   try { edits = JSON.parse(localStorage.getItem(storageKey)) || {}; }
@@ -38,6 +49,7 @@
       <button type="button" data-reset>Reset selected item</button>
       <details class="story-cutout-drawer">
         <summary>Cutout drawer</summary>
+        <label>Collection <select data-cutout-group></select></label>
         <div class="story-cutout-grid"></div>
       </details>
       <button type="button" data-export>Export edits</button>
@@ -52,6 +64,15 @@
   const removeButton = panel.querySelector('[data-remove]');
   const drawer = panel.querySelector('.story-cutout-drawer');
   const cutoutGrid = panel.querySelector('.story-cutout-grid');
+  const cutoutGroup = panel.querySelector('[data-cutout-group]');
+  cutoutGroup.add(new Option('All cutouts', ''));
+  cutoutGroup.add(new Option('Original drawer', 'original'));
+  for (const [label, prefix] of sheetGroups) cutoutGroup.add(new Option(label, prefix));
+  cutoutGroup.addEventListener('change', () => {
+    for (const button of cutoutGrid.children) {
+      button.hidden = Boolean(cutoutGroup.value && button.dataset.group !== cutoutGroup.value);
+    }
+  });
   const items = new Map();
   const names = new Map();
   let selected;
@@ -126,6 +147,8 @@
   }
 
   function cutoutName(asset) {
+    const group = sheetGroups.find(([, prefix]) => asset.startsWith(prefix + '-'));
+    if (group) return group[0] + ' ' + Number(asset.slice(group[1].length + 1));
     return asset.replace(/^(retro|paper|object|book|foliage)-/, '')
       .replace(/-transparent$/, '').replaceAll('-', ' ');
   }
@@ -154,6 +177,7 @@
   for (const asset of cutouts) {
     const button = document.createElement('button');
     button.type = 'button';
+    button.dataset.group = sheetGroups.find(([, prefix]) => asset.startsWith(prefix + '-'))?.[1] || 'original';
     button.title = 'Add ' + cutoutName(asset);
     const img = document.createElement('img');
     img.src = 'assets/stickers/' + asset + '.png';
