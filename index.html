@@ -511,7 +511,26 @@ Cc.forEach(function(c,k){page(k,c[0],c[1])});
 var its=[].slice.call(m.querySelectorAll('.it'));
 function S(){return Math.max(.68,Math.min(1.65,b.clientWidth/460,(b.clientHeight-150)/560))}
 function T(x,y,s){s*=S();var H=b.clientHeight;return 'translate('+(b.clientWidth/2-x*s)+'px,'+(100+(H-180)/2-(y+20)*s)+'px) scale('+s+')'}
-function rev(k,dl){its.filter(function(p){return +p.dataset.k===k}).forEach(function(p,i){setTimeout(function(){p.classList.remove('hid')},dl+i*40)})}
+function rev(k,dl){
+  its.filter(function(item){return +item.dataset.k===k}).forEach(function(item,i){
+    setTimeout(function(){item.classList.remove('hid')},dl+i*40);
+  });
+  if(rm)return;
+  setTimeout(function(){
+    if(k!==n||document.querySelector('.story-editor'))return;
+    var stickers=m.querySelectorAll('.page-sticker[data-k="'+k+'"]:not([hidden])');
+    stickers.forEach(function(item,i){
+      var art=item.querySelector('img');
+      if(!art)return;
+      item.classList.remove('hid');
+      art.animate([
+        {opacity:0,transform:'translateY(12px) scale(.86)'},
+        {opacity:1,transform:'translateY(-2px) scale(1.025)',offset:.76},
+        {opacity:1,transform:'translateY(0) scale(1)'}
+      ],{duration:420,delay:Math.min(i*35,280),easing:'cubic-bezier(.2,.65,.3,1)',fill:'backwards'});
+    });
+  },dl);
+}
 function put2(){m.style.transform=T(Cc[n][0],Cc[n][1],1);pg.textContent=RO[n]+' / '+RO[N-1]}
 function go(k){if(busy)return;var f=n;n=(n+k+N)%N;pg.textContent=RO[n]+' / '+RO[N-1];if(rm){put2();rev(n,0);return}busy=true;var a=Cc[f],c=Cc[n],dist=Math.hypot(a[0]-c[0],a[1]-c[1]),an=m.animate([{transform:T(a[0],a[1],1)},{transform:T(c[0],c[1],1)}],{duration:Math.min(1300,Math.max(800,dist*1.1)),easing:'cubic-bezier(.45,0,.15,1)',fill:'forwards'});rev(n,Math.min(1300,Math.max(800,dist*1.1))*.55);an.onfinish=function(){m.style.transform=T(c[0],c[1],1);requestAnimationFrame(function(){an.cancel();busy=false})}}
 put2();var vis=false;new IntersectionObserver(function(e){if(e[0].isIntersecting&&!vis){vis=true;rev(0,300)}},{threshold:.4}).observe(b);
