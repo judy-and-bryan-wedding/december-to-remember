@@ -5,6 +5,14 @@
   const pageNumber = document.getElementById('pg');
   const storageKey = 'wedding-story-layout-v1';
   const chapters = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+  const cutouts = [
+    'retro-paper-airplane', 'object-camera', 'object-ticket', 'object-moon',
+    'object-gingham-bow', 'newspaper-heart-transparent', 'vintage-cats-transparent',
+    'flower-book-transparent', 'retro-butterfly', 'retro-floral-bouquet',
+    'paper-mushroom', 'paper-moth', 'paper-message-card', 'paper-book-bouquet',
+    'foliage-pink-blossom', 'foliage-olive-sprig', 'foliage-dusty-rose',
+    'book-love-clipping', 'book-daisy-bouquet', 'book-butterfly-page'
+  ];
   let edits;
   try { edits = JSON.parse(localStorage.getItem(storageKey)) || {}; }
   catch { edits = {}; }
@@ -23,7 +31,12 @@
         <label>Tilt (°) <input name="tilt" type="number" min="-180" max="180"></label>
       </div>
       <label class="story-editor-copy">Text <textarea name="copy" rows="2"></textarea></label>
+      <button type="button" data-remove>Remove selected item</button>
       <button type="button" data-reset>Reset selected item</button>
+      <details class="story-cutout-drawer">
+        <summary>Cutout drawer</summary>
+        <div class="story-cutout-grid"></div>
+      </details>
       <button type="button" data-export>Export edits</button>
       <p role="status" data-status></p>
     </details>`;
@@ -33,10 +46,14 @@
   const fields = panel.elements;
   const itemList = fields.namedItem('item');
   const status = panel.querySelector('[data-status]');
+  const removeButton = panel.querySelector('[data-remove]');
+  const drawer = panel.querySelector('.story-cutout-drawer');
+  const cutoutGrid = panel.querySelector('.story-cutout-grid');
   const items = new Map();
   const names = new Map();
   let selected;
   let drag;
+  let chapter;
 
   const editable = '.card,.ttl,.txt,.page-sticker,.cinema-ticket,.notew';
   for (const item of map.querySelectorAll(editable)) {
@@ -62,7 +79,8 @@
   }
 
   function render(entry) {
-    const { x, y, size, tilt, copy } = values(entry);
+    const { x, y, size, tilt, copy, removed } = values(entry);
+    entry.item.hidden = Boolean(removed) || (entry.added && Number(entry.item.dataset.k) !== chapter);
     entry.item.style.translate = x + 'px ' + y + 'px';
     entry.item.style.scale = String(size / 100);
     // Replace the base rotation in editor mode, including chapter-specific CSS.
@@ -89,22 +107,75 @@
     for (const name of ['x', 'y', 'size', 'tilt']) fields[name].value = current[name];
     fields.copy.closest('label').hidden = !entry.copy;
     fields.copy.value = current.copy ?? '';
+    removeButton.textContent = current.removed ? 'Restore selected item' : 'Remove selected item';
   }
 
-  function updateChapter() {
-    const chapter = chapters.indexOf(pageNumber.textContent.split(' ')[0]);
+  function updateChapter(preferredKey) {
+    chapter = chapters.indexOf(pageNumber.textContent.split(' ')[0]);
     itemList.replaceChildren();
     for (const entry of items.values()) {
       const active = Number(entry.item.dataset.k) === chapter;
       entry.item.classList.toggle('editor-active', active);
-      if (active) itemList.add(new Option(entry.label, entry.key));
+      if (entry.added) render(entry);
+      if (active) itemList.add(new Option(entry.label + (values(entry).removed ? ' (removed)' : ''), entry.key));
     }
-    select(items.get(itemList.value));
+    select(items.get(preferredKey || itemList.value));
+  }
+
+  function cutoutName(asset) {
+    return asset.replace(/^(retro|paper|object|book|foliage)-/, '')
+      .replace(/-transparent$/, '').replaceAll('-', ' ');
+  }
+
+  function mountCutout(key, placement) {
+    const { asset, page, left, top } = placement;
+    if (!cutouts.includes(asset) || !chapters[page] || !Number.isFinite(left) || !Number.isFinite(top)) return;
+    const item = document.createElement('div');
+    item.className = 'it page-sticker editor-added';
+    item.dataset.k = page;
+    item.dataset.editorKey = key;
+    item.style.setProperty('--x', left + 'px');
+    item.style.setProperty('--y', top + 'px');
+    const img = document.createElement('img');
+    img.src = 'assets/stickers/' + asset + '.png';
+    img.alt = '';
+    item.append(img);
+    map.append(item);
+    items.set(key, { key, item, added: true, label: cutoutName(asset),
+      original: { x: 0, y: 0, size: 100, tilt: 0 } });
+  }
+
+  for (const [key, edit] of Object.entries(edits)) {
+    if (edit?.placement) mountCutout(key, edit.placement);
+  }
+  for (const asset of cutouts) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.title = 'Add ' + cutoutName(asset);
+    const img = document.createElement('img');
+    img.src = 'assets/stickers/' + asset + '.png';
+    img.alt = button.title;
+    img.loading = 'lazy';
+    button.append(img);
+    button.addEventListener('click', () => {
+      const paper = map.querySelector('.scrap[data-k="' + chapter + '"]');
+      if (!paper) return;
+      const left = parseFloat(paper.style.getPropertyValue('--x')) + paper.offsetWidth / 2 - 40;
+      const top = parseFloat(paper.style.getPropertyValue('--y')) + paper.offsetHeight / 2 - 40;
+      const key = 'cutout:' + Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
+      const placement = { asset, page: chapter, left, top };
+      edits[key] = { placement };
+      mountCutout(key, placement);
+      updateChapter(key);
+      drawer.open = false;
+      save();
+    });
+    cutoutGrid.append(button);
   }
 
   for (const entry of items.values()) render(entry);
   updateChapter();
-  new MutationObserver(updateChapter).observe(pageNumber, { childList: true });
+  new MutationObserver(() => updateChapter()).observe(pageNumber, { childList: true });
   itemList.addEventListener('change', () => select(items.get(itemList.value)));
 
   panel.addEventListener('input', event => {
@@ -148,9 +219,17 @@
 
   panel.querySelector('[data-reset]').addEventListener('click', () => {
     if (!selected) return;
-    delete edits[selected.key];
+    if (selected.added) edits[selected.key] = { placement: edits[selected.key].placement };
+    else delete edits[selected.key];
     render(selected);
-    select(selected);
+    updateChapter(selected.key);
+    save();
+  });
+  removeButton.addEventListener('click', () => {
+    if (!selected) return;
+    edits[selected.key] = { ...edits[selected.key], removed: !values(selected).removed };
+    render(selected);
+    updateChapter(selected.key);
     save();
   });
   panel.querySelector('[data-export]').addEventListener('click', () => {
