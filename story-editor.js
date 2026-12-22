@@ -79,21 +79,30 @@
   let drag;
   let chapter;
 
-  const editable = '.card,.ttl,.txt,.page-sticker,.cinema-ticket,.notew';
-  for (const item of map.querySelectorAll(editable)) {
+  for (const item of map.querySelectorAll('.it[data-k], .card .pc')) {
+    // Some decorations are intentionally hidden in the published chapter.
+    if (getComputedStyle(item).display === 'none') continue;
+    const page = item.closest('.it[data-k]').dataset.k;
     const kind = item.classList.contains('card') ? 'Photo'
       : item.classList.contains('ttl') ? 'Title'
       : item.classList.contains('txt') ? 'Caption'
       : item.classList.contains('notew') ? 'Note'
-      : item.classList.contains('cinema-ticket') ? 'Ticket' : 'Sticker';
-    const group = item.dataset.k + ':' + kind;
+      : item.matches('.cinema-ticket,.tickw') ? 'Ticket'
+      : item.matches('.tp') ? 'Tape'
+      : item.matches('.scrap') ? 'Paper layer'
+      : item.matches('.clip') ? 'Paper clip'
+      : item.matches('.pc') ? 'Photo corner'
+      : item.matches('.tagw') ? 'Tag'
+      : item.matches('.stw') ? 'Stamp'
+      : 'Sticker';
+    const group = page + ':' + kind;
     const index = (names.get(group) || 0) + 1;
     names.set(group, index);
     const key = group + ':' + index;
     item.dataset.editorKey = key;
     const copy = kind === 'Note' ? item.querySelector('.note')
       : kind === 'Title' || kind === 'Caption' ? item : null;
-    items.set(key, { key, item, copy, label: kind + ' ' + index,
+    items.set(key, { key, item, copy, page: Number(page), label: kind + ' ' + index,
       original: { x: 0, y: 0, size: 100, tilt: parseFloat(getComputedStyle(item).getPropertyValue('--r')) || 0,
         copy: copy?.textContent } });
   }
@@ -138,7 +147,7 @@
     chapter = chapters.indexOf(pageNumber.textContent.split(' ')[0]);
     itemList.replaceChildren();
     for (const entry of items.values()) {
-      const active = Number(entry.item.dataset.k) === chapter;
+      const active = entry.page === chapter;
       entry.item.classList.toggle('editor-active', active);
       if (entry.added) render(entry);
       if (active) itemList.add(new Option(entry.label + (values(entry).removed ? ' (removed)' : ''), entry.key));
@@ -167,7 +176,7 @@
     img.alt = '';
     item.append(img);
     map.append(item);
-    items.set(key, { key, item, added: true, label: cutoutName(asset),
+    items.set(key, { key, item, page, added: true, label: cutoutName(asset),
       original: { x: 0, y: 0, size: 100, tilt: 0 } });
   }
 
@@ -219,16 +228,23 @@
     const item = event.target.closest('.editor-active');
     if (!item || event.button !== 0) return;
     select(items.get(item.dataset.editorKey));
-    const scale = new DOMMatrixReadOnly(getComputedStyle(map).transform).a;
+    let transform = new DOMMatrixReadOnly(getComputedStyle(map).transform);
+    if (item.matches('.pc')) {
+      const photo = getComputedStyle(item.closest('.card'));
+      transform = transform.multiply(new DOMMatrixReadOnly(photo.transform))
+        .scale(parseFloat(photo.scale) || 1);
+    }
     drag = { entry: selected, id: event.pointerId, start: values(selected),
-      x: event.clientX, y: event.clientY, scale };
+      x: event.clientX, y: event.clientY, inverse: transform.inverse() };
     item.setPointerCapture(event.pointerId);
     event.preventDefault();
   });
   map.addEventListener('pointermove', event => {
     if (!drag || drag.id !== event.pointerId) return;
-    const x = Math.round(drag.start.x + (event.clientX - drag.x) / drag.scale);
-    const y = Math.round(drag.start.y + (event.clientY - drag.y) / drag.scale);
+    const offset = new DOMPoint(event.clientX - drag.x, event.clientY - drag.y, 0, 0)
+      .matrixTransform(drag.inverse);
+    const x = Math.round(drag.start.x + offset.x);
+    const y = Math.round(drag.start.y + offset.y);
     edits[drag.entry.key] = { ...edits[drag.entry.key], x, y };
     render(drag.entry);
     if (selected === drag.entry) {
