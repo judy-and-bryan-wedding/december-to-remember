@@ -464,6 +464,13 @@ var stillChoosingPhotos=[
   ['DSC09225.jpg','Judylyn and Bryan smiling at each other in sunglasses'],
   ['DSC09211.jpg','Judylyn and Bryan standing side by side in matching white shirts']
 ];
+var prenupPhotos=[
+  ['DSC00014.jpg','Judylyn and Bryan posing together during their prenup photoshoot'],
+  ['DSC00012.jpg','Judylyn laughing with Bryan beneath a red lantern'],
+  ['DSC09891.jpg','Judylyn and Bryan smiling at each other with a white bouquet'],
+  ['DSC09864.jpg','Judylyn and Bryan holding hands beneath a red lantern']
+];
+var storyPhotos={4:proposalPhotos,5:continuedStoryPhotos,6:stillChoosingPhotos,7:prenupPhotos};
 (function(){var c=document.createElement('canvas'),x,d,i,v;c.width=c.height=140;x=c.getContext('2d');d=x.createImageData(140,140);for(i=0;i<d.data.length;i+=4){v=Math.random()<.5;d.data[i]=d.data[i+1]=d.data[i+2]=v?70:255;d.data[i+3]=Math.random()*(v?14:24)}x.putImageData(d,0,0);x.strokeStyle='rgba(110,95,65,.07)';x.lineWidth=.7;for(i=0;i<50;i++){var px=Math.random()*140,py=Math.random()*140,a=Math.random()*6.28,l=6+Math.random()*14;x.beginPath();x.moveTo(px,py);x.lineTo(px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}document.documentElement.style.setProperty('--grain','url('+c.toDataURL()+')')})();
 function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function R(s){var x=Math.sin(s*9301+49297)*233280;return x-Math.floor(x)}
@@ -495,7 +502,7 @@ var tw=Math.min(270,CAP[k][0].length*13+12),tp=put(tw,42,0),xw=165,xh=Math.ceil(
 var specs=[[rr(180,198),1.08,1,rr(-4,4)],[rr(132,150),1,1,rr(-8,8)],[rr(120,138),1.14,0,rr(-8,8)]];
 if(FOUR[k])specs.push([rr(112,128),1.03,0,rr(-9,9)]);
 specs.forEach(function(s,i){var w=s[0],h=(w-14)*s[1]+(s[2]?33:14),p=put(w,h,.04,22);ph.push([p[0],p[1],w,h]);
-var photo=k===4?proposalPhotos[i]:k===5?continuedStoryPhotos[i]:k===6?stillChoosingPhotos[i]:null;
+var photo=storyPhotos[k]&&storyPhotos[k][i];
 var photoContent=photo?'<img src="assets/story-photos/'+photo[0]+'" alt="'+photo[1]+'" decoding="async">':'your photo here';
 el('card card-'+i,k,p[0],p[1],s[3],'<div class="mat'+(s[2]?' pl':'')+'"><div class="photo'+(photo?' has-story-photo':'')+'" style="aspect-ratio:1/'+s[1]+'">'+photoContent+'</div>'+(!s[2]&&g()<.6?'<i class="pc a"></i><i class="pc b"></i>':'')+'</div>','width:'+w+'px');
 if(i<2||(FOUR[k]&&i==3))el('tp',k,p[0]+w/2-36+rr(-14,14),p[1]-11,rr(-10,10),'','width:'+rr(62,78)+'px;background-color:'+pick(TAPE))});
