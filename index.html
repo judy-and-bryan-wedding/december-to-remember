@@ -71,7 +71,13 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 .pm{position:absolute;right:-6px;bottom:-4px;width:56px;transform:rotate(-14deg)}
 .tick{background:#efe2c4;display:grid;place-content:center;text-align:center;color:#3f4a37;-webkit-mask:radial-gradient(circle at 0 50%,#0000 6px,#000 6.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 6px,#000 6.5px) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 50%,#0000 6px,#000 6.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 6px,#000 6.5px) right/51% 100% no-repeat}
 .tick small{font:400 8px Jost,sans-serif;letter-spacing:.28em}.tick b{font:italic 600 17px/1.2 'Cormorant Garamond',Georgia,serif}.tick em{font:italic 500 12px 'Cormorant Garamond',Georgia,serif;opacity:.75}
-.cinema-ticket .tick small{font-size:0}.cinema-ticket .tick small::after{content:'CINEMA · ADMIT TWO';font:400 7px Jost,sans-serif;letter-spacing:.12em}
+.cinema-ticket{--r:0deg!important;width:108px!important;height:46px!important}
+.cinema-ticket .tick{position:relative;display:block;overflow:hidden;width:100%;height:100%;padding:5px 33px 4px 8px;text-align:left;background:var(--grain),#ead6aa;color:#594326;box-shadow:inset 0 0 0 1px rgba(103,75,39,.23)}
+.cinema-ticket .tick::before{content:'';position:absolute;top:5px;right:29px;bottom:5px;border-left:1px dashed rgba(89,67,38,.5)}
+.cinema-ticket .tick::after{content:'CITY CINEMA\A ADMIT TWO\A J & B';position:absolute;top:7px;right:3px;width:24px;white-space:pre;text-align:center;font:600 4px/1.75 Jost,Arial,sans-serif;letter-spacing:.08em}
+.cinema-ticket .tick small{display:block;font-size:0}.cinema-ticket .tick small::after{content:'DEC 27  ·  4:00 PM';font:600 3.5px/1 Jost,Arial,sans-serif;letter-spacing:.09em}
+.cinema-ticket .tick b{display:block;margin:2px 0 0;font-size:0;line-height:1}.cinema-ticket .tick b::before,.cinema-ticket .tick b::after{display:block;font-family:'Special Elite','Courier New',monospace;font-weight:700;letter-spacing:.04em}.cinema-ticket .tick b::before{content:'MOVIE';font-size:8px}.cinema-ticket .tick b::after{content:'TICKET';font-size:11px}
+.cinema-ticket .tick em{display:block;font-size:0}.cinema-ticket .tick em::after{content:'JUDYLYN + BRYAN';font:600 3.5px/1 Jost,Arial,sans-serif;letter-spacing:.08em}.cinema-ticket .tick em::before{content:'';position:absolute;right:6px;bottom:5px;width:18px;height:4px;background:repeating-linear-gradient(90deg,#594326 0 1px,transparent 1px 2px,#594326 2px 3px,transparent 3px 5px)}
 .bfl svg{animation:drift 6s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate(0,0) rotate(-3deg)}to{transform:translate(6px,-8px) rotate(4deg)}}
 .wg{transform-box:view-box;transform-origin:50px 42px;animation:flap 3.4s ease-in-out infinite}
