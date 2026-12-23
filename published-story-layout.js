@@ -932,242 +932,6 @@ window.publishedStoryLayout = {
     "size": 70,
     "tilt": 29
   },
-  "5:Sticker:1": {
-    "x": -119,
-    "y": 395,
-    "layer": 12
-  },
-  "5:Caption:1": {
-    "x": -11,
-    "y": -106,
-    "layer": 5
-  },
-  "5:Sticker:2": {
-    "x": 215,
-    "y": -30,
-    "layer": 13,
-    "removed": true
-  },
-  "5:Photo:2": {
-    "x": -35,
-    "y": -2,
-    "layer": 2
-  },
-  "5:Tape:2": {
-    "x": 23,
-    "y": 2,
-    "removed": true,
-    "layer": 10
-  },
-  "copy:1039033460-3359441484-3154687576-2034236587": {
-    "x": -34,
-    "y": -237,
-    "size": 100,
-    "tilt": 5,
-    "placement": {
-      "source": "5:Tape:1",
-      "left": 557.9,
-      "top": 1275,
-      "page": 5
-    },
-    "removed": false,
-    "layer": 11
-  },
-  "5:Paper clip:1": {
-    "removed": true,
-    "layer": 8
-  },
-  "5:Note:1": {
-    "removed": true,
-    "layer": 6
-  },
-  "5:Stamp:1": {
-    "removed": true,
-    "layer": 7
-  },
-  "5:Title:1": {
-    "x": 113,
-    "y": 17,
-    "tilt": 0,
-    "layer": 4
-  },
-  "5:Photo:3": {
-    "x": -13,
-    "y": 43,
-    "size": 110,
-    "tilt": -10,
-    "layer": 3
-  },
-  "5:Photo:1": {
-    "x": 26,
-    "y": 2,
-    "layer": 1
-  },
-  "5:Tape:1": {
-    "x": 34,
-    "y": 6,
-    "layer": 9
-  },
-  "cutout:3292252651-3569646692-247839627-2555831488": {
-    "placement": {
-      "asset": "botanical-papers-10",
-      "page": 5,
-      "left": 463.8,
-      "top": 1233.7
-    },
-    "x": -189,
-    "y": -120,
-    "layer": 15
-  },
-  "cutout:1636268466-1022355272-897879369-3931486009": {
-    "placement": {
-      "asset": "heirloom-grid-18",
-      "page": 5,
-      "left": 463.8,
-      "top": 1233.7
-    },
-    "x": -183,
-    "y": -208,
-    "size": 150,
-    "layer": 16
-  },
-  "cutout:1720982935-487488726-1101337846-2212697255": {
-    "placement": {
-      "asset": "wedding-keepsakes-10",
-      "page": 5,
-      "left": 463.8,
-      "top": 1233.7
-    },
-    "x": -186,
-    "y": -118,
-    "layer": 14,
-    "size": 90
-  },
-  "5:Paper layer:1": {
-    "layer": 0
-  },
-  "cutout:1400728320-3552003399-110698057-58444735": {
-    "placement": {
-      "asset": "love-notes-19",
-      "page": 5,
-      "left": 463.8,
-      "top": 1233.7
-    },
-    "x": 20,
-    "y": 162,
-    "removed": true
-  },
-  "cutout:3261410227-3754084466-498816214-1406061949": {
-    "placement": {
-      "asset": "love-notes-22",
-      "page": 5,
-      "left": 463.8,
-      "top": 1233.7
-    },
-    "x": -91,
-    "y": -139,
-    "size": 120
-  },
-  "cutout:247949795-1810703955-3747046384-3890412021": {
-    "placement": {
-      "asset": "heirloom-grid-24",
-      "page": 5,
-      "left": 463.8,
-      "top": 1233.7
-    },
-    "x": -124,
-    "y": -60
-  },
-  "cutout:1267640912-430927666-1784587693-2331240090": {
-    "placement": {
-      "asset": "foliage-dusty-rose",
-      "page": 5,
-      "left": 463.8,
-      "top": 1233.7
-    },
-    "x": 165,
-    "y": -227
-  },
-  "cutout:1905676593-4151960547-1437094769-3773854894": {
-    "placement": {
-      "asset": "botanical-labels-19",
-      "page": 5,
-      "left": 463.8,
-      "top": 1233.7
-    },
-    "x": 183,
-    "y": 211,
-    "tilt": 30
-  },
-  "cutout:3147910250-3273757626-2973248292-2561856129": {
-    "placement": {
-      "asset": "music-notes-08",
-      "page": 5,
-      "left": 463.8,
-      "top": 1233.7
-    },
-    "x": -47,
-    "y": 193,
-    "removed": true
-  },
-  "cutout:3052328405-2973959561-1459746786-637108461": {
-    "placement": {
-      "asset": "vintage-object-stickers-10",
-      "page": 5,
-      "left": 463.8,
-      "top": 1233.7
-    },
-    "x": -25,
-    "y": 186
-  },
-  "cutout:1423126903-3186729419-293931389-3645627570": {
-    "placement": {
-      "asset": "music-notes-05",
-      "page": 5,
-      "left": 463.8,
-      "top": 1233.7
-    },
-    "x": 133,
-    "y": -136,
-    "size": 30
-  },
-  "copy:247905913-3944467822-761528465-2564989758": {
-    "x": 148,
-    "y": -159,
-    "size": 30,
-    "tilt": 30,
-    "placement": {
-      "asset": "music-notes-05",
-      "page": 5,
-      "left": 475.8,
-      "top": 1245.7
-    },
-    "removed": false
-  },
-  "copy:3968009430-2523643102-1664473078-3762110628": {
-    "x": 131,
-    "y": -142,
-    "size": 30,
-    "tilt": 90,
-    "removed": false,
-    "placement": {
-      "asset": "music-notes-05",
-      "page": 5,
-      "left": 487.8,
-      "top": 1257.7
-    }
-  },
-  "cutout:3445307172-3687144284-2528590904-3169729666": {
-    "placement": {
-      "asset": "doodle-hearts-15",
-      "page": 5,
-      "left": 463.8,
-      "top": 1233.7
-    },
-    "x": -141,
-    "y": 189,
-    "size": 30
-  },
   "6:Paper layer:2": {
     "x": -1,
     "y": -2,
@@ -1869,7 +1633,10 @@ window.publishedStoryLayout = {
       "left": 2023,
       "top": 2078.1,
       "page": 8,
-      "photo": ["DSC00261.jpg", "Judylyn and Bryan smiling face to face"]
+      "photo": [
+        "DSC00261.jpg",
+        "Judylyn and Bryan smiling face to face"
+      ]
     },
     "removed": false
   },
@@ -2378,5 +2145,241 @@ window.publishedStoryLayout = {
     },
     "x": -38,
     "y": 186
+  },
+  "5:Sticker:1": {
+    "x": -88,
+    "y": 388,
+    "layer": 12
+  },
+  "5:Caption:1": {
+    "x": -11,
+    "y": -106,
+    "layer": 5
+  },
+  "5:Sticker:2": {
+    "x": 215,
+    "y": -30,
+    "layer": 13,
+    "removed": true
+  },
+  "5:Photo:2": {
+    "x": -3,
+    "y": -2,
+    "layer": 2
+  },
+  "5:Tape:2": {
+    "x": 23,
+    "y": 2,
+    "removed": true,
+    "layer": 10
+  },
+  "copy:1039033460-3359441484-3154687576-2034236587": {
+    "x": -2,
+    "y": -237,
+    "size": 100,
+    "tilt": 5,
+    "placement": {
+      "source": "5:Tape:1",
+      "left": 557.9,
+      "top": 1275,
+      "page": 5
+    },
+    "removed": false,
+    "layer": 11
+  },
+  "5:Paper clip:1": {
+    "removed": true,
+    "layer": 8
+  },
+  "5:Note:1": {
+    "removed": true,
+    "layer": 6
+  },
+  "5:Stamp:1": {
+    "removed": true,
+    "layer": 7
+  },
+  "5:Title:1": {
+    "x": 113,
+    "y": 17,
+    "tilt": 0,
+    "layer": 4
+  },
+  "5:Photo:3": {
+    "x": -30,
+    "y": 47,
+    "size": 110,
+    "tilt": -10,
+    "layer": 3
+  },
+  "5:Photo:1": {
+    "x": 13,
+    "y": 1,
+    "layer": 1
+  },
+  "5:Tape:1": {
+    "x": 17,
+    "y": 2,
+    "layer": 9
+  },
+  "cutout:3292252651-3569646692-247839627-2555831488": {
+    "placement": {
+      "asset": "botanical-papers-10",
+      "page": 5,
+      "left": 463.8,
+      "top": 1233.7
+    },
+    "x": -157,
+    "y": -120,
+    "layer": 15
+  },
+  "cutout:1636268466-1022355272-897879369-3931486009": {
+    "placement": {
+      "asset": "heirloom-grid-18",
+      "page": 5,
+      "left": 463.8,
+      "top": 1233.7
+    },
+    "x": -151,
+    "y": -208,
+    "size": 150,
+    "layer": 16
+  },
+  "cutout:1720982935-487488726-1101337846-2212697255": {
+    "placement": {
+      "asset": "wedding-keepsakes-10",
+      "page": 5,
+      "left": 463.8,
+      "top": 1233.7
+    },
+    "x": -154,
+    "y": -118,
+    "layer": 14,
+    "size": 90
+  },
+  "5:Paper layer:1": {
+    "layer": 0
+  },
+  "cutout:1400728320-3552003399-110698057-58444735": {
+    "placement": {
+      "asset": "love-notes-19",
+      "page": 5,
+      "left": 463.8,
+      "top": 1233.7
+    },
+    "x": 20,
+    "y": 162,
+    "removed": true
+  },
+  "cutout:3261410227-3754084466-498816214-1406061949": {
+    "placement": {
+      "asset": "love-notes-22",
+      "page": 5,
+      "left": 463.8,
+      "top": 1233.7
+    },
+    "x": -59,
+    "y": -139,
+    "size": 120
+  },
+  "cutout:247949795-1810703955-3747046384-3890412021": {
+    "placement": {
+      "asset": "heirloom-grid-24",
+      "page": 5,
+      "left": 463.8,
+      "top": 1233.7
+    },
+    "x": -92,
+    "y": -60
+  },
+  "cutout:1267640912-430927666-1784587693-2331240090": {
+    "placement": {
+      "asset": "foliage-dusty-rose",
+      "page": 5,
+      "left": 463.8,
+      "top": 1233.7
+    },
+    "x": 197,
+    "y": -227
+  },
+  "cutout:1905676593-4151960547-1437094769-3773854894": {
+    "placement": {
+      "asset": "botanical-labels-19",
+      "page": 5,
+      "left": 463.8,
+      "top": 1233.7
+    },
+    "x": 173,
+    "y": 208,
+    "tilt": 30
+  },
+  "cutout:3147910250-3273757626-2973248292-2561856129": {
+    "placement": {
+      "asset": "music-notes-08",
+      "page": 5,
+      "left": 463.8,
+      "top": 1233.7
+    },
+    "x": -47,
+    "y": 193,
+    "removed": true
+  },
+  "cutout:3052328405-2973959561-1459746786-637108461": {
+    "placement": {
+      "asset": "vintage-object-stickers-10",
+      "page": 5,
+      "left": 463.8,
+      "top": 1233.7
+    },
+    "x": -34,
+    "y": 184
+  },
+  "cutout:1423126903-3186729419-293931389-3645627570": {
+    "placement": {
+      "asset": "music-notes-05",
+      "page": 5,
+      "left": 463.8,
+      "top": 1233.7
+    },
+    "x": 165,
+    "y": -136,
+    "size": 30
+  },
+  "copy:247905913-3944467822-761528465-2564989758": {
+    "x": 180,
+    "y": -159,
+    "size": 30,
+    "tilt": 30,
+    "placement": {
+      "asset": "music-notes-05",
+      "page": 5,
+      "left": 475.8,
+      "top": 1245.7
+    },
+    "removed": false
+  },
+  "copy:3968009430-2523643102-1664473078-3762110628": {
+    "x": 163,
+    "y": -142,
+    "size": 30,
+    "tilt": 90,
+    "removed": false,
+    "placement": {
+      "asset": "music-notes-05",
+      "page": 5,
+      "left": 487.8,
+      "top": 1257.7
+    }
+  },
+  "cutout:3445307172-3687144284-2528590904-3169729666": {
+    "placement": {
+      "asset": "doodle-hearts-15",
+      "page": 5,
+      "left": 463.8,
+      "top": 1233.7
+    },
+    "x": -161,
+    "y": 191,
+    "size": 30
   }
 };
