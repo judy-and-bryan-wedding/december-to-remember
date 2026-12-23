@@ -201,6 +201,22 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 .story-photo-viewer[open]::backdrop{animation:story-photo-backdrop .28s ease-out both}
 .story-photo-viewer img{width:auto;height:auto;object-fit:contain}
 .story-photo-viewer button{min-height:44px}
+.story-photo-viewer{width:min(96vw,1100px);max-width:none;color:#344436}
+.story-viewer-grid{display:grid;grid-template-columns:minmax(215px,285px) minmax(0,1fr);gap:12px}
+.story-viewer-image{display:grid;justify-items:center;align-content:center;min-width:0}
+.story-viewer-image img{max-width:100%;max-height:72dvh}
+.story-feedback{padding:12px;background:#f0eee3;border-radius:10px;min-width:0;font:14px/1.4 system-ui,sans-serif}
+.story-feedback h2{font:600 15px system-ui;margin:8px 0}
+.story-feedback button{font:inherit;margin:0}
+.story-reactions{display:flex;flex-wrap:wrap;gap:4px}
+.story-reactions button{border:1px solid #84978055;border-radius:20px;padding:3px 7px}
+.story-reactions button[aria-pressed=true]{background:#cbdac6;border-color:#65825f}
+.story-comments{display:grid;gap:6px;max-height:28dvh;overflow:auto;padding:0;list-style:none}
+.story-comments li{background:#fffdf8;padding:7px;border-radius:6px;overflow-wrap:anywhere;white-space:pre-wrap}
+.story-feedback textarea{width:100%;padding:6px;font:inherit;resize:vertical}
+.story-feedback form{margin:0;display:grid;gap:6px}
+.story-feedback [role=status]{font:12px system-ui;margin:7px 0}
+@media(max-width:650px){.story-viewer-grid{grid-template-columns:1fr}.story-viewer-image{grid-row:1}.story-viewer-image img{max-height:51dvh}.story-comments{max-height:17dvh}}
 @keyframes story-photo-open{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:none}}
 @keyframes story-photo-backdrop{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.story-photo-viewer[open],.story-photo-viewer[open]::backdrop{animation:none}}
@@ -372,8 +388,24 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
   <div class="pn"><button id="prev" type="button">Previous</button><button id="next" type="button">Next chapter</button></div>
 </section>
 <dialog class="photo-viewer story-photo-viewer" id="story-photo-viewer" aria-label="Story photo">
-  <img alt="">
-  <form method="dialog"><button type="submit" autofocus>Close photo</button></form>
+  <div class="story-viewer-grid">
+    <aside class="story-feedback" aria-label="Photo reactions and comments">
+      <h2>Reactions</h2>
+      <div class="story-reactions" role="group" aria-label="React to this photo"></div>
+      <h2>Comments</h2>
+      <ul class="story-comments"></ul>
+      <form class="story-comment-form">
+        <label for="story-comment">Leave a comment</label>
+        <textarea id="story-comment" required rows="2" maxlength="500"></textarea>
+        <button type="submit">Post comment</button>
+      </form>
+      <p role="status"></p>
+    </aside>
+    <div class="story-viewer-image">
+      <img alt="">
+      <form method="dialog"><button type="submit" autofocus>Close photo</button></form>
+    </div>
+  </div>
 </dialog>
 <section id="gallery"><p class="kick">Through your eyes</p><h2>Captured with love.</h2>
   <p class="gallery-intro">Help us collect the little moments, happy tears, and memories from our special day.</p>
@@ -625,6 +657,6 @@ f();setInterval(f,1000)})();
 <script type="module" src="gallery.js"></script>
 <script src="published-story-layout.js?v=2" defer></script>
 <script src="story-editor.js?v=photo-copies" defer></script>
-<script src="story-photo-viewer.js" defer></script>
+<script type="module" src="story-photo-viewer.js?v=feedback"></script>
 </body>
 </html>
