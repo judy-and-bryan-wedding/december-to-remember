@@ -59,6 +59,9 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 .mat{position:relative;background:#fffdf8;padding:7px 7px 10px;box-shadow:0 1px 2px rgba(60,45,20,.38)}
 .photo{display:grid;place-items:center;background:linear-gradient(135deg,#c5d2bd,#ebe3cf);color:rgba(47,59,44,.55);font:italic 500 13px 'Cormorant Garamond',Georgia,serif;text-align:center}
 .photo.has-story-photo{position:relative;overflow:hidden}
+.story-photo-open{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;pointer-events:auto;cursor:zoom-in}
+.story-photo-open:disabled{pointer-events:none}
+.story-photo-open:focus-visible{outline:3px solid #fff;outline-offset:-4px}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .cap{margin:11px 4px 2px;text-align:center;color:#2f3b2c}
 .cap b{display:block;font:italic 600 22px/1.1 'Cormorant Garamond',Georgia,serif}
@@ -194,6 +197,13 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 .photo-viewer::backdrop{background:rgba(22,29,20,.72);backdrop-filter:blur(5px)}
 .photo-viewer img{display:block;max-width:calc(92vw - 20px);max-height:78vh;border-radius:11px}
 .photo-viewer button{display:block;margin:9px auto 0;border:0;background:transparent;color:#52654e;font:400 14px Jost,Arial,sans-serif;cursor:pointer}
+.story-photo-viewer[open]{animation:story-photo-open .28s ease-out both}
+.story-photo-viewer[open]::backdrop{animation:story-photo-backdrop .28s ease-out both}
+.story-photo-viewer img{width:auto;height:auto;object-fit:contain}
+.story-photo-viewer button{min-height:44px}
+@keyframes story-photo-open{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes story-photo-backdrop{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.story-photo-viewer[open],.story-photo-viewer[open]::backdrop{animation:none}}
 .upload-card.is-open .upload-lock{background:#657d60}.upload-card.is-open .upload-drop{border-style:solid}.upload-card.is-open .unlock-date{color:#526b50}
 @media(min-width:560px){.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .upload-card{background:rgba(35,46,32,.9)}:root:not([data-theme="light"]) .upload-drop{background:linear-gradient(145deg,rgba(82,105,76,.48),rgba(46,53,41,.72))}:root:not([data-theme="light"]) .upload-drop h3{color:var(--ink)}:root:not([data-theme="light"]) .upload-drop p,:root:not([data-theme="light"]) .unlock-date{color:var(--soft)}}
@@ -361,6 +371,10 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
   <div class="board" id="board"><span class="pg" id="pg">I / X</span><div class="map" id="map"></div></div>
   <div class="pn"><button id="prev" type="button">Previous</button><button id="next" type="button">Next chapter</button></div>
 </section>
+<dialog class="photo-viewer story-photo-viewer" id="story-photo-viewer" aria-label="Story photo">
+  <img alt="">
+  <form method="dialog"><button type="submit" autofocus>Close photo</button></form>
+</dialog>
 <section id="gallery"><p class="kick">Through your eyes</p><h2>Captured with love.</h2>
   <p class="gallery-intro">Help us collect the little moments, happy tears, and memories from our special day.</p>
   <div class="upload-card" id="upload-card" aria-labelledby="upload-title">
@@ -508,7 +522,7 @@ var specs=[[rr(180,198),1.08,1,rr(-4,4)],[rr(132,150),1,1,rr(-8,8)],[rr(120,138)
 if(FOUR[k])specs.push([rr(112,128),1.03,0,rr(-9,9)]);
 specs.forEach(function(s,i){var w=s[0],h=(w-14)*s[1]+(s[2]?33:14),p=put(w,h,.04,22);ph.push([p[0],p[1],w,h]);
 var photo=storyPhotos[k]&&storyPhotos[k][i];
-var photoContent=photo?'<img src="assets/story-photos/'+photo[0]+'" alt="'+photo[1]+'" decoding="async">':'your photo here';
+var photoContent=photo?'<button type="button" class="story-photo-open" disabled><img src="assets/story-photos/'+photo[0]+'" alt="'+photo[1]+'" decoding="async"></button>':'your photo here';
 el('card card-'+i,k,p[0],p[1],s[3],'<div class="mat'+(s[2]?' pl':'')+'"><div class="photo'+(photo?' has-story-photo':'')+'" style="aspect-ratio:1/'+s[1]+'">'+photoContent+'</div>'+(!s[2]&&g()<.6?'<i class="pc a"></i><i class="pc b"></i>':'')+'</div>','width:'+w+'px');
 if(i<2||(FOUR[k]&&i==3))el('tp',k,p[0]+w/2-36+rr(-14,14),p[1]-11,rr(-10,10),'','width:'+rr(62,78)+'px;background-color:'+pick(TAPE))});
 var titlePosition=tp;
@@ -611,5 +625,6 @@ f();setInterval(f,1000)})();
 <script type="module" src="gallery.js"></script>
 <script src="published-story-layout.js?v=2" defer></script>
 <script src="story-editor.js?v=photo-copies" defer></script>
+<script src="story-photo-viewer.js" defer></script>
 </body>
 </html>
