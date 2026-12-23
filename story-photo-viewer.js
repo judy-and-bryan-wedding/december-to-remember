@@ -9,7 +9,7 @@
   const comments = dialog.querySelector('.story-comments');
   const form = dialog.querySelector('.story-comment-form');
   const status = dialog.querySelector('[role="status"]');
-  const choices = [['like','👍'],['love','❤️'],['care','🥰'],['laugh','😂'],['wow','😮'],['sad','😢']];
+  const choices = [['like','Like'],['love','Love'],['care','Care'],['laugh','Laugh'],['wow','Wow'],['sad','Heart']];
   let active;
   let clientPromise;
 
@@ -103,13 +103,18 @@
     }
   }
 
-  for (const [key, emoji] of choices) {
+  for (const [key, label] of choices) {
     const button = document.createElement('button');
     button.type = 'button';
     button.dataset.reaction = key;
-    button.title = key;
-    button.setAttribute('aria-label',key);
-    button.append(emoji,document.createTextNode(''));
+    button.title = label;
+    button.setAttribute('aria-label',label);
+    const icon = document.createElement('img');
+    icon.src = 'assets/reaction-' + key + '.svg';
+    icon.alt = '';
+    const count = document.createElement('span');
+    count.className = 'story-reaction-count';
+    button.append(icon,count);
     button.addEventListener('click',() => change(key));
     reactions.append(button);
   }

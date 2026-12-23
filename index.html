@@ -201,22 +201,18 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 .story-photo-viewer[open]::backdrop{animation:story-photo-backdrop .28s ease-out both}
 .story-photo-viewer img{width:auto;height:auto;object-fit:contain}
 .story-photo-viewer button{min-height:44px}
-.story-photo-viewer{width:min(96vw,1100px);max-width:none;color:#344436}
-.story-viewer-grid{display:grid;grid-template-columns:minmax(215px,285px) minmax(0,1fr);gap:12px}
-.story-viewer-image{display:grid;justify-items:center;align-content:center;min-width:0}
-.story-viewer-image img{max-width:100%;max-height:72dvh}
-.story-feedback{padding:12px;background:#f0eee3;border-radius:10px;min-width:0;font:14px/1.4 system-ui,sans-serif}
-.story-feedback h2{font:600 15px system-ui;margin:8px 0}
-.story-feedback button{font:inherit;margin:0}
-.story-reactions{display:flex;flex-wrap:wrap;gap:4px}
-.story-reactions button{border:1px solid #84978055;border-radius:20px;padding:3px 7px}
-.story-reactions button[aria-pressed=true]{background:#cbdac6;border-color:#65825f}
-.story-comments{display:grid;gap:6px;max-height:28dvh;overflow:auto;padding:0;list-style:none}
-.story-comments li{background:#fffdf8;padding:7px;border-radius:6px;overflow-wrap:anywhere;white-space:pre-wrap}
-.story-feedback textarea{width:100%;padding:6px;font:inherit;resize:vertical}
-.story-feedback form{margin:0;display:grid;gap:6px}
-.story-feedback [role=status]{font:12px system-ui;margin:7px 0}
-@media(max-width:650px){.story-viewer-grid{grid-template-columns:1fr}.story-viewer-image{grid-row:1}.story-viewer-image img{max-height:51dvh}.story-comments{max-height:17dvh}}
+@font-face{font-family:MontTag;src:url('assets/reaction-tag.woff2') format('woff2');font-display:swap}
+.story-photo-viewer{width:fit-content;max-width:calc(100vw - 24px);padding:12px 14px;margin:auto;color:#4b4f42}
+.story-viewer-grid{display:flex;flex-direction:column;align-items:center}
+.story-viewer-tag{margin:0 0 8px;padding:0 42px;text-align:center;font:600 clamp(16px,4.5vw,21px)/32px MontTag,sans-serif}
+.story-viewer-image img{max-width:100%;max-height:calc(100dvh - 180px);margin:0 auto}
+.story-viewer-close{position:absolute;top:7px;right:8px;width:40px;padding:0;margin:0!important;font:34px/40px system-ui,sans-serif!important;color:#333!important}
+.story-reactions{display:flex;justify-content:center;gap:clamp(1px,1vw,6px);margin-top:-8px;position:relative;max-width:100%}
+.story-reactions button{width:min(64px,13vw);height:68px;margin:0;padding:0;line-height:1}
+.story-reactions button img{width:100%;height:auto;pointer-events:none;transition:transform .2s}
+.story-reactions button:hover img,.story-reactions button:focus-visible img{transform:translateY(-4px) scale(1.35)}
+.story-reactions button[aria-pressed=true] img{filter:drop-shadow(0 2px 3px #66855c)}
+.story-feedback-status,.story-reaction-count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @keyframes story-photo-open{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:none}}
 @keyframes story-photo-backdrop{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.story-photo-viewer[open],.story-photo-viewer[open]::backdrop{animation:none}}
@@ -389,9 +385,10 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 </section>
 <dialog class="photo-viewer story-photo-viewer" id="story-photo-viewer" aria-label="Story photo">
   <div class="story-viewer-grid">
-    <aside class="story-feedback" aria-label="Photo reactions and comments">
-      <h2>Reactions</h2>
-      <div class="story-reactions" role="group" aria-label="React to this photo"></div>
+    <h2 class="story-viewer-tag">#adecember2remember</h2>
+    <div class="story-viewer-image"><img alt=""></div>
+    <div class="story-reactions" role="group" aria-label="React to this photo"></div>
+    <div hidden>
       <h2>Comments</h2>
       <ul class="story-comments"></ul>
       <form class="story-comment-form">
@@ -399,12 +396,9 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
         <textarea id="story-comment" required rows="2" maxlength="500"></textarea>
         <button type="submit">Post comment</button>
       </form>
-      <p role="status"></p>
-    </aside>
-    <div class="story-viewer-image">
-      <img alt="">
-      <form method="dialog"><button type="submit" autofocus>Close photo</button></form>
     </div>
+    <p class="story-feedback-status" role="status"></p>
+    <form method="dialog"><button class="story-viewer-close" type="submit" aria-label="Close photo" autofocus>×</button></form>
   </div>
 </dialog>
 <section id="gallery"><p class="kick">Through your eyes</p><h2>Captured with love.</h2>
@@ -657,6 +651,6 @@ f();setInterval(f,1000)})();
 <script type="module" src="gallery.js"></script>
 <script src="published-story-layout.js?v=2" defer></script>
 <script src="story-editor.js?v=photo-copies" defer></script>
-<script type="module" src="story-photo-viewer.js?v=feedback"></script>
+<script type="module" src="story-photo-viewer.js?v=animated-reactions"></script>
 </body>
 </html>
