@@ -202,13 +202,13 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 .story-photo-viewer img{width:auto;height:auto;object-fit:contain}
 .story-photo-viewer button{min-height:44px}
 @font-face{font-family:MontTag;src:url('assets/reaction-tag.woff2') format('woff2');font-display:swap}
-.story-photo-viewer{box-sizing:border-box;width:fit-content;max-width:min(86vw,780px);max-height:calc(100dvh - 48px);padding:12px 14px;margin:auto;color:#4b4f42}
-.story-viewer-grid{display:flex;flex-direction:column;align-items:center;width:min(752px,calc(86vw - 28px),calc(var(--story-photo-ratio,1) * min(62dvh,100dvh - 168px)))}
+.story-photo-viewer{box-sizing:border-box;width:fit-content;max-width:min(88vw,780px);max-height:calc(100dvh - 48px);padding:12px 16px 19px;margin:auto;border:1px solid #e5dfd3;border-radius:3px;background:#fffdf5;color:#4b4f42;box-shadow:0 18px 45px #181a1459,0 2px 5px #181a1430}
+.story-viewer-grid{display:flex;flex-direction:column;align-items:center;width:min(746px,calc(88vw - 34px),calc(var(--story-photo-ratio,1) * min(62dvh,100dvh - 188px)))}
 .story-viewer-tag{box-sizing:border-box;width:100%;margin:0 0 8px;padding:3px 30px;text-align:center;font:600 12px/20px MontTag,sans-serif;overflow-wrap:anywhere}
 .story-viewer-image{width:100%}
-.story-viewer-image img{width:100%;max-width:100%;height:auto;margin:0 auto}
+.story-viewer-image img{width:100%;max-width:100%;height:auto;margin:0 auto;border-radius:0}
 .story-viewer-close{position:absolute;top:7px;right:8px;width:40px;padding:0;margin:0!important;font:34px/40px system-ui,sans-serif!important;color:#333!important}
-.story-reactions{display:flex;justify-content:center;gap:clamp(1px,1vw,6px);margin-top:6px;position:relative;width:100%}
+.story-reactions{display:flex;justify-content:center;gap:clamp(1px,1vw,6px);margin-top:12px;position:relative;width:100%}
 .story-reactions button{flex:0 1 54px;min-width:0;height:56px;margin:0;padding:0;line-height:1}
 .story-reactions button img{width:100%;height:auto;pointer-events:none;transition:transform .2s}
 .story-reactions button:hover img,.story-reactions button:focus-visible img{transform:translateY(-4px) scale(1.35)}
