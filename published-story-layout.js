@@ -933,7 +933,7 @@ window.publishedStoryLayout = {
     "tilt": 29
   },
   "5:Sticker:1": {
-    "x": -87,
+    "x": -111,
     "y": 395,
     "layer": 12
   },
@@ -949,7 +949,7 @@ window.publishedStoryLayout = {
     "removed": true
   },
   "5:Photo:2": {
-    "x": -3,
+    "x": -27,
     "y": -2,
     "layer": 2
   },
@@ -960,7 +960,7 @@ window.publishedStoryLayout = {
     "layer": 10
   },
   "copy:1039033460-3359441484-3154687576-2034236587": {
-    "x": -2,
+    "x": -26,
     "y": -237,
     "size": 100,
     "tilt": 5,
@@ -992,19 +992,19 @@ window.publishedStoryLayout = {
     "layer": 4
   },
   "5:Photo:3": {
-    "x": 19,
+    "x": -5,
     "y": 43,
     "size": 110,
     "tilt": -10,
     "layer": 3
   },
   "5:Photo:1": {
-    "x": 58,
+    "x": 34,
     "y": 2,
     "layer": 1
   },
   "5:Tape:1": {
-    "x": 66,
+    "x": 42,
     "y": 6,
     "layer": 9
   },
@@ -1015,7 +1015,7 @@ window.publishedStoryLayout = {
       "left": 463.8,
       "top": 1233.7
     },
-    "x": -157,
+    "x": -181,
     "y": -120,
     "layer": 15
   },
@@ -1026,7 +1026,7 @@ window.publishedStoryLayout = {
       "left": 463.8,
       "top": 1233.7
     },
-    "x": -151,
+    "x": -175,
     "y": -208,
     "size": 150,
     "layer": 16
@@ -1038,7 +1038,7 @@ window.publishedStoryLayout = {
       "left": 463.8,
       "top": 1233.7
     },
-    "x": -154,
+    "x": -178,
     "y": -118,
     "layer": 14,
     "size": 90
@@ -1064,7 +1064,7 @@ window.publishedStoryLayout = {
       "left": 463.8,
       "top": 1233.7
     },
-    "x": -59,
+    "x": -83,
     "y": -139,
     "size": 120
   },
@@ -1075,7 +1075,7 @@ window.publishedStoryLayout = {
       "left": 463.8,
       "top": 1233.7
     },
-    "x": -92,
+    "x": -116,
     "y": -60
   },
   "cutout:1267640912-430927666-1784587693-2331240090": {
@@ -1085,7 +1085,7 @@ window.publishedStoryLayout = {
       "left": 463.8,
       "top": 1233.7
     },
-    "x": 197,
+    "x": 173,
     "y": -227
   },
   "cutout:1905676593-4151960547-1437094769-3773854894": {
@@ -1095,7 +1095,7 @@ window.publishedStoryLayout = {
       "left": 463.8,
       "top": 1233.7
     },
-    "x": 215,
+    "x": 191,
     "y": 211,
     "tilt": 30
   },
@@ -1117,7 +1117,7 @@ window.publishedStoryLayout = {
       "left": 463.8,
       "top": 1233.7
     },
-    "x": 7,
+    "x": -17,
     "y": 186
   },
   "cutout:1423126903-3186729419-293931389-3645627570": {
@@ -1127,12 +1127,12 @@ window.publishedStoryLayout = {
       "left": 463.8,
       "top": 1233.7
     },
-    "x": 165,
+    "x": 141,
     "y": -136,
     "size": 30
   },
   "copy:247905913-3944467822-761528465-2564989758": {
-    "x": 180,
+    "x": 156,
     "y": -159,
     "size": 30,
     "tilt": 30,
@@ -1145,7 +1145,7 @@ window.publishedStoryLayout = {
     "removed": false
   },
   "copy:3968009430-2523643102-1664473078-3762110628": {
-    "x": 163,
+    "x": 139,
     "y": -142,
     "size": 30,
     "tilt": 90,
@@ -1164,7 +1164,7 @@ window.publishedStoryLayout = {
       "left": 463.8,
       "top": 1233.7
     },
-    "x": -109,
+    "x": -133,
     "y": 189,
     "size": 30
   },
