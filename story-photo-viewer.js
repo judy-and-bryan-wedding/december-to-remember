@@ -115,7 +115,7 @@
     button.title = label;
     button.setAttribute('aria-label',label);
     const icon = document.createElement('img');
-    icon.src = 'assets/reaction-' + key + '.svg?v=original-motion';
+    icon.src = 'assets/reaction-' + key + '.svg?v=relaxed-original-motion';
     icon.alt = '';
     const count = document.createElement('span');
     count.className = 'story-reaction-count';
