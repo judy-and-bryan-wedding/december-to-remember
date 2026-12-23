@@ -5,6 +5,11 @@
   const counter = document.getElementById('pg');
   const dialog = document.getElementById('story-photo-viewer');
   const fullPhoto = dialog.querySelector('.story-viewer-image img');
+  function fitPhoto(photo) {
+    const ratio = photo.naturalHeight ? photo.naturalWidth / photo.naturalHeight : 1;
+    dialog.style.setProperty('--story-photo-ratio', ratio);
+  }
+  fullPhoto.addEventListener('load', () => fitPhoto(fullPhoto));
   const reactions = dialog.querySelector('.story-reactions');
   const comments = dialog.querySelector('.story-comments');
   const form = dialog.querySelector('.story-comment-form');
@@ -140,6 +145,7 @@
     const button = event.target.closest('.story-photo-open');
     if (!button || button.disabled || dialog.open) return;
     const photo = button.querySelector('img');
+    fitPhoto(photo);
     fullPhoto.src = photo.currentSrc || photo.src;
     fullPhoto.alt = photo.alt;
     const filename = new URL(fullPhoto.src).pathname.split('/').at(-1);

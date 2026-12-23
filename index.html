@@ -203,12 +203,13 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 .story-photo-viewer button{min-height:44px}
 @font-face{font-family:MontTag;src:url('assets/reaction-tag.woff2') format('woff2');font-display:swap}
 .story-photo-viewer{box-sizing:border-box;width:fit-content;max-width:min(86vw,780px);max-height:calc(100dvh - 48px);padding:12px 14px;margin:auto;color:#4b4f42}
-.story-viewer-grid{display:flex;flex-direction:column;align-items:center}
-.story-viewer-tag{margin:0 0 8px;padding:0 42px;text-align:center;font:600 clamp(13px,3.5vw,16px)/26px MontTag,sans-serif}
-.story-viewer-image img{max-width:100%;max-height:min(62dvh,calc(100dvh - 168px));margin:0 auto}
+.story-viewer-grid{display:flex;flex-direction:column;align-items:center;width:min(752px,calc(86vw - 28px),calc(var(--story-photo-ratio,1) * min(62dvh,100dvh - 168px)))}
+.story-viewer-tag{box-sizing:border-box;width:100%;margin:0 0 8px;padding:3px 30px;text-align:center;font:600 12px/20px MontTag,sans-serif;overflow-wrap:anywhere}
+.story-viewer-image{width:100%}
+.story-viewer-image img{width:100%;max-width:100%;height:auto;margin:0 auto}
 .story-viewer-close{position:absolute;top:7px;right:8px;width:40px;padding:0;margin:0!important;font:34px/40px system-ui,sans-serif!important;color:#333!important}
-.story-reactions{display:flex;justify-content:center;gap:clamp(1px,1vw,6px);margin-top:6px;position:relative;max-width:100%}
-.story-reactions button{width:min(54px,11vw);height:56px;margin:0;padding:0;line-height:1}
+.story-reactions{display:flex;justify-content:center;gap:clamp(1px,1vw,6px);margin-top:6px;position:relative;width:100%}
+.story-reactions button{flex:0 1 54px;min-width:0;height:56px;margin:0;padding:0;line-height:1}
 .story-reactions button img{width:100%;height:auto;pointer-events:none;transition:transform .2s}
 .story-reactions button:hover img,.story-reactions button:focus-visible img{transform:translateY(-4px) scale(1.35)}
 .story-reactions button[aria-pressed=true] img{filter:drop-shadow(0 2px 3px #66855c)}
@@ -385,7 +386,7 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 </section>
 <dialog class="photo-viewer story-photo-viewer" id="story-photo-viewer" aria-label="Story photo">
   <div class="story-viewer-grid">
-    <h2 class="story-viewer-tag">#adecember2remember</h2>
+    <div class="story-viewer-tag">#adecember2remember</div>
     <div class="story-viewer-image"><img alt=""></div>
     <div class="story-reactions" role="group" aria-label="React to this photo"></div>
     <div hidden>
@@ -651,6 +652,6 @@ f();setInterval(f,1000)})();
 <script type="module" src="gallery.js"></script>
 <script src="published-story-layout.js?v=2" defer></script>
 <script src="story-editor.js?v=photo-copies" defer></script>
-<script type="module" src="story-photo-viewer.js?v=animated-reactions"></script>
+<script type="module" src="story-photo-viewer.js?v=photo-width"></script>
 </body>
 </html>
