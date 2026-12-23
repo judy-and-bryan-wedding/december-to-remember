@@ -210,9 +210,9 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 .story-viewer-close{position:absolute;top:7px;right:8px;width:40px;padding:0;margin:0!important;font:34px/40px system-ui,sans-serif!important;color:#333!important}
 .story-reactions{display:flex;justify-content:center;gap:clamp(1px,1vw,6px);margin-top:12px;position:relative;width:100%}
 .story-reactions button{flex:0 1 54px;min-width:0;height:56px;margin:0;padding:0;line-height:1}
-.story-reactions button img{width:100%;height:auto;pointer-events:none;transition:transform .2s}
-.story-reactions button:hover img,.story-reactions button:focus-visible img{transform:translateY(-4px) scale(1.35)}
-.story-reactions button[aria-pressed=true] img{filter:drop-shadow(0 2px 3px #66855c)}
+.story-reactions button img{width:100%;height:auto;pointer-events:none;transition:transform .35s ease}
+.story-reactions button:hover img,.story-reactions button:focus-visible img{transform:translateY(-2px) scale(1.07)}
+.story-reactions button[aria-pressed=true]{border-radius:8px;background:#e8ebdf}
 .story-feedback-status,.story-reaction-count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @keyframes story-photo-open{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:none}}
 @keyframes story-photo-backdrop{from{opacity:0}to{opacity:1}}
@@ -657,6 +657,6 @@ f();setInterval(f,1000)})();
 <script type="module" src="gallery.js"></script>
 <script src="published-story-layout.js?v=5" defer></script>
 <script src="story-editor.js?v=photo-copies" defer></script>
-<script type="module" src="story-photo-viewer.js?v=photo-width"></script>
+<script type="module" src="story-photo-viewer.js?v=gentle-reactions"></script>
 </body>
 </html>
