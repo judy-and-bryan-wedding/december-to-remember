@@ -1,6 +1,8 @@
 import {config} from './config.js';
 
-const OPEN_AT=new Date('2026-12-27T00:00:00+08:00').getTime();
+const OPEN_AT=new Date('2026-12-27T16:00:00+08:00').getTime();
+const OPEN_LABEL='December 27, 2026 at 4:00 PM Philippine time';
+const PHOTO_SLOTS=['1.jpg','2.jpg','3.jpg','4.jpg','5.jpg'];
 const $=id=>document.getElementById(id);
 const card=$('upload-card');
 const picker=$('guest-photos');
@@ -20,7 +22,7 @@ function setUploadState(){
   addButton.disabled=!isOpen;
   card.classList.toggle('is-open',isOpen);
   if(isOpen){
-    message.textContent='Choose up to three of your favorite photos from the celebration.';
+    message.textContent='Choose up to five of your favorite photos from the celebration.';
     dateLabel.querySelector('span').textContent='Uploads are now open';
     addButton.innerHTML='<span aria-hidden="true">📷</span> Add photos';
   }
@@ -33,7 +35,7 @@ async function loadGallery(){
     if(error)throw error;
     const folders=(root||[]).filter(item=>!item.id&&item.name!=='.emptyFolderPlaceholder');
     const groups=await Promise.all(folders.map(async folder=>{
-      const {data,error}=await db.storage.from('wedding').list(folder.name,{limit:3,sortBy:{column:'created_at',order:'desc'}});
+      const {data,error}=await db.storage.from('wedding').list(folder.name,{limit:PHOTO_SLOTS.length,sortBy:{column:'created_at',order:'desc'}});
       if(error)return [];
       return (data||[]).filter(file=>file.id&&/\.jpe?g$/i.test(file.name)).map(file=>{
         const path=folder.name+'/'+file.name;
@@ -60,7 +62,7 @@ async function loadGallery(){
     });
     grid.hidden=!urls.length;
     if(urls.length)status(urls.length+' shared '+(urls.length===1?'memory':'memories')+' in our gallery.');
-    else if(Date.now()<OPEN_AT)status('The gallery is connected. Photo sharing opens on December 27, 2026.');
+    else if(Date.now()<OPEN_AT)status('The gallery is connected. Photo sharing opens on '+OPEN_LABEL+'.');
     else status('The gallery is ready for the first wedding photo.');
   }catch(error){
     grid.hidden=true;
@@ -98,16 +100,16 @@ async function ensureGuestSession(){
 }
 
 async function uploadPhotos(files){
-  if(!setUploadState())throw new Error('Photo sharing opens on December 27, 2026.');
+  if(Date.now()<OPEN_AT)throw new Error('Photo sharing opens on '+OPEN_LABEL+'.');
   if(!files.length)return;
-  if(files.length>3)throw new Error('Please choose no more than three photos.');
+  if(files.length>PHOTO_SLOTS.length)throw new Error('Please choose no more than five photos.');
   if(files.some(file=>!file.type.startsWith('image/')))throw new Error('Please choose image files only.');
   const user=await ensureGuestSession();
-  const {data:existing,error:listError}=await db.storage.from('wedding').list(user.id,{limit:3});
+  const {data:existing,error:listError}=await db.storage.from('wedding').list(user.id,{limit:PHOTO_SLOTS.length});
   if(listError)throw listError;
   const used=new Set((existing||[]).map(file=>file.name));
-  const slots=['1.jpg','2.jpg','3.jpg'].filter(name=>!used.has(name));
-  if(!slots.length)throw new Error('You have already shared your three photos. Thank you!');
+  const slots=PHOTO_SLOTS.filter(name=>!used.has(name));
+  if(!slots.length)throw new Error('You have already shared your five photos. Thank you!');
   if(files.length>slots.length)throw new Error('You can add '+slots.length+' more '+(slots.length===1?'photo':'photos')+'.');
   for(let index=0;index<files.length;index++){
     status('Preparing photo '+(index+1)+' of '+files.length+'…');
