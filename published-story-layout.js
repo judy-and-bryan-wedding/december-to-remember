@@ -1,5 +1,20 @@
 // Exported layout for the public story pages.
 window.publishedStoryLayout = {
+  "home:bryan": {
+    "x": 89,
+    "y": 9,
+    "size": 90
+  },
+  "home:judylyn": {
+    "x": -96,
+    "y": 17,
+    "size": 90
+  },
+  "home:ampersand": {
+    "x": 89,
+    "y": -8,
+    "size": 110
+  },
   "1:Sticker:2": {
     "x": 74,
     "y": -9,
