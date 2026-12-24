@@ -106,6 +106,7 @@ function syncMusicButton(){
 
 function syncDiscLabel(){
   const label=needsPlayTap?'Play wedding music':playerOpen?'Close music player':'Open music player';
+  player.classList.toggle('needs-play-tap',needsPlayTap&&song.paused);
   music.setAttribute('aria-label',label);
   music.title=label;
 }
