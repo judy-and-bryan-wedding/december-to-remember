@@ -44,6 +44,16 @@ h1 .name-amp{flex:none;font-size:.55em;line-height:1}
 }
 .vow{margin:22px 0 14px;font-size:clamp(22px,6.4vw,28px)}
 .date{margin:0 0 26px;padding-left:.28em;font:italic 500 19px/1 'Bodoni Moda',Georgia,serif;letter-spacing:.28em}
+.date time,.event-time{display:block}
+.event-time{margin-top:9px;padding-right:.28em;font:500 12px/1.35 Jost,Arial,sans-serif;letter-spacing:.1em}
+.pages #venue{max-width:940px;text-align:center}
+.venue-address{max-width:460px;margin:0 auto 14px;font:normal 17px/1.5 Georgia,serif}
+.venue-directions{display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px auto 24px}
+.venue-directions .button{display:inline-flex;align-items:center;min-height:44px;padding:0 17px;border-radius:24px;background:#657d60;color:#fff;text-decoration:none}
+.venue-directions img{display:block;width:176px;height:176px;background:#fff;border:1px solid #c2cab9;border-radius:8px}
+.venue-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 auto}
+.venue-photos img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+@media(max-width:600px){.venue-photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .count{display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:360px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
 .u{padding:2px 0;border-left:1px solid var(--line)}
 .u:first-child{border-left:0}
@@ -415,7 +425,7 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
   <p class="kick">A December to Remember</p>
   <h1><span class="first-name">Judylyn</span><span class="second-line"><span class="name-amp">&amp;</span><span>Bryan</span></span></h1>
   <p class="vow">Until we say <i>I do.</i></p>
-  <p class="date">12.27.2026</p>
+  <p class="date"><time datetime="2026-12-27T16:00:00+08:00">12.27.2026<span class="event-time">4:00 PM · Philippine time</span></time></p>
   <div class="count" role="timer" aria-label="Time until the wedding">
     <div class="u"><b id="d">00</b><span>days</span></div>
     <div class="u"><b id="h">00</b><span>hours</span></div>
@@ -503,6 +513,25 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
       </div>
       <div class="venue-legend"><span><i></i>Guest seat</span><span><i></i>Assigned seat</span></div>
     </div>
+  </div>
+</section>
+<section id="venue" aria-labelledby="venue-title">
+  <p class="kick">Getting there</p>
+  <h2 id="venue-title">Alvarez Park Cafe</h2>
+  <address class="venue-address">09 Bisig Road, Barangay Tagalag, Tagalag Fishing Village, Valenzuela City</address>
+  <p><time datetime="2026-12-27T16:00:00+08:00">December 27, 2026 · 4:00 PM Philippine time</time></p>
+  <div class="venue-directions">
+    <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Alvarez%20Park%20Cafe%2C%2009%20Bisig%20Road%2C%20Barangay%20Tagalag%2C%20Tagalag%20Fishing%20Village%2C%20Valenzuela%20City" target="_blank" rel="noopener">Open in Google Maps</a>
+    <img src="assets/venue-maps-qr.png" width="176" height="176" loading="lazy" alt="Scan to find Alvarez Park Cafe in Google Maps">
+    <small>Scan the QR code or enter the address in Maps.</small>
+  </div>
+  <div class="venue-photos">
+    <img src="assets/venue/warm-lit-dining.webp" width="680" height="382" loading="lazy" decoding="async" alt="Outdoor dining area with warm string lights">
+    <img src="assets/venue/kingfisher-at-night.webp" width="680" height="479" loading="lazy" decoding="async" alt="Illuminated waterfront boats reflected in the water">
+    <img src="assets/venue/waterfront-at-dusk.webp" width="680" height="510" loading="lazy" decoding="async" alt="Waterfront venue and walkway at dusk">
+    <img src="assets/venue/cafe-patio.webp" width="680" height="510" loading="lazy" decoding="async" alt="Shaded patio seating at Alvarez Park Cafe">
+    <img src="assets/venue/fishermans-point-night.webp" width="680" height="510" loading="lazy" decoding="async" alt="The Fisherman’s Point lit up at night">
+    <img src="assets/venue/fishermans-point-day.webp" width="680" height="445" loading="lazy" decoding="async" alt="The Fisherman’s Point and waterfront walkway in daylight">
   </div>
 </section>
 <footer>Judylyn &amp; Bryan · 2026<a class="qr-link" href="qr-card.html">Wedding website QR</a></footer>
