@@ -362,7 +362,7 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 .editor-added{width:80px;height:80px;z-index:5}
 @media(max-width:650px){.story-editor{top:auto;bottom:70px}}
 @media(pointer:coarse){
-  html,body{touch-action:manipulation}
+  html,body,button,a,dialog{touch-action:manipulation}
   .board,.venue-camera{touch-action:pan-y pinch-zoom}
 }
 @media(max-width:520px){
@@ -691,5 +691,6 @@ f();setInterval(f,1000)})();
 <script src="published-story-layout.js?v=8" defer></script>
 <script src="story-editor.js?v=shared-favorites" defer></script>
 <script type="module" src="story-photo-viewer.js?v=relaxed-original-motion"></script>
+<script src="mobile-taps.js" defer></script>
 </body>
 </html>
