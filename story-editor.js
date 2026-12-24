@@ -167,7 +167,9 @@
     const { x, y, size, tilt, copy, removed, flipX, flipY } = values(entry);
     entry.item.hidden = Boolean(removed) || (editorMode && entry.added && entry.page !== chapter);
     entry.item.classList.add('story-layout-item');
-    entry.item.style.translate = x + 'px ' + y + 'px';
+    entry.item.style.translate = entry.page === -1
+      ? 'calc(' + x + ' * var(--home-name-x-unit, 1px)) ' + y + 'px'
+      : x + 'px ' + y + 'px';
     entry.item.style.scale = (size / 100 * (flipX ? -1 : 1)) + ' ' + (size / 100 * (flipY ? -1 : 1));
     // Replace the base rotation in editor mode, including chapter-specific CSS.
     entry.item.style.setProperty('--editor-tilt', tilt + 'deg');
@@ -353,7 +355,10 @@
   });
 
   function parentTransform(item) {
-    if (!map.contains(item)) return new DOMMatrixReadOnly();
+    if (!map.contains(item)) {
+      const unit = matchMedia('(max-width: 520px)').matches ? Math.min(1, innerWidth * .0016) : 1;
+      return new DOMMatrixReadOnly().scale(unit, 1);
+    }
     let transform = new DOMMatrixReadOnly(getComputedStyle(map).transform);
     if (item.parentElement !== map && item.matches('.pc')) {
       const photo = getComputedStyle(item.closest('.card'));

@@ -28,6 +28,10 @@ h1 .first-name{display:block;margin-bottom:.14em}
 h1 .second-line{display:flex;align-items:center;justify-content:center;gap:.24em;margin-top:.08em}
 h1 .name-amp{flex:none;font-size:.55em;line-height:1}
 .hero .first-name,.hero .second-line>span:not(.name-amp){font-size:.78em}
+@media(max-width:520px){
+  .hero h1{--home-name-x-unit:min(1px,.16vw)}
+  .hero .name-amp{position:relative;left:14px}
+}
 .vow{margin:22px 0 14px;font-size:clamp(22px,6.4vw,28px)}
 .date{margin:0 0 26px;padding-left:.28em;font:italic 500 19px/1 'Bodoni Moda',Georgia,serif;letter-spacing:.28em}
 .count{display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:360px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
@@ -718,7 +722,7 @@ f();setInterval(f,1000)})();
 <script src="music.js?v=11"></script>
 <script type="module" src="gallery.js?v=lighter-refresh"></script>
 <script src="published-story-layout.js?v=8" defer></script>
-<script src="story-editor.js?v=lazy-stickers" defer></script>
+<script src="story-editor.js?v=responsive-home-names" defer></script>
 <script type="module" src="story-photo-viewer.js?v=relaxed-original-motion"></script>
 <script src="mobile-taps.js" defer></script>
 </body>
