@@ -13,6 +13,11 @@ const statusBox=$('gallery-status');
 const grid=$('guest-pictures');
 const viewer=$('photo-viewer');
 let db;
+let displayedUrls = [];
+let galleryVisible = false;
+new IntersectionObserver(([entry]) => {
+  galleryVisible = entry.isIntersecting;
+}).observe(card.closest('section') || card);
 
 function status(text){statusBox.textContent=text;}
 
@@ -43,6 +48,8 @@ async function loadGallery(){
       });
     }));
     const urls=groups.flat();
+    if(!grid.hidden && urls.length===displayedUrls.length && urls.every((url,i)=>url===displayedUrls[i]))return;
+    displayedUrls=urls;
     grid.replaceChildren();
     urls.forEach(url=>{
       const button=document.createElement('button');
@@ -130,7 +137,9 @@ async function start(){
     const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
     db=createClient(config.url,config.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
     await loadGallery();
-    setInterval(loadGallery,60000);
+    setInterval(()=>{
+      if(galleryVisible && !document.hidden)loadGallery();
+    },60000);
   }catch(error){
     status('The shared gallery could not connect. Please try again shortly.');
     console.error('Supabase setup failed:',error);

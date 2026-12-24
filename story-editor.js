@@ -252,6 +252,8 @@
     item.style.setProperty('--x', left + 'px');
     item.style.setProperty('--y', top + 'px');
     const img = document.createElement('img');
+    img.loading = 'lazy';
+    img.decoding = 'async';
     img.src = 'assets/stickers/' + asset + '.png';
     img.alt = '';
     item.append(img);
