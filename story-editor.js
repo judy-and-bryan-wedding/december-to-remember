@@ -147,6 +147,18 @@
         copy: copy?.textContent } });
   }
 
+  for (const [key, selector, label] of [
+    ['home:judylyn', '.hero .first-name', 'Homepage · Judylyn'],
+    ['home:bryan', '.hero .second-line > span:not(.name-amp)', 'Homepage · Bryan'],
+    ['home:ampersand', '.hero .name-amp', 'Homepage · &']
+  ]) {
+    const item = document.querySelector(selector);
+    if (!item) continue;
+    item.dataset.editorKey = key;
+    items.set(key, { key, item, copy: item, page: -1, label,
+      original: { x: 0, y: 0, size: 100, tilt: 0, copy: item.textContent } });
+  }
+
   function values(entry) {
     return { ...entry.original, ...edits[entry.key] };
   }
@@ -214,13 +226,13 @@
     chapter = chapters.indexOf(pageNumber.textContent.split(' ')[0]);
     itemList.replaceChildren();
     for (const entry of items.values()) {
-      const active = entry.page === chapter;
+      const active = entry.page === chapter || entry.page === -1;
       entry.item.classList.toggle('editor-active', active);
       if (entry.added) render(entry);
       if (active) itemList.add(new Option(entry.label + (values(entry).removed ? ' (removed)' : ''), entry.key));
     }
     const preferred = items.get(preferredKey);
-    select(preferred?.page === chapter ? preferred : items.get(itemList.value));
+    select(preferred && (preferred.page === chapter || preferred.page === -1) ? preferred : items.get(itemList.value));
   }
 
   function cutoutName(asset) {
@@ -321,7 +333,11 @@
   for (const entry of items.values()) render(entry);
   updateChapter();
   new MutationObserver(() => updateChapter()).observe(pageNumber, { childList: true });
-  itemList.addEventListener('change', () => select(items.get(itemList.value)));
+  itemList.addEventListener('change', () => {
+    const entry = items.get(itemList.value);
+    select(entry);
+    if (entry?.page === -1) document.querySelector('.hero').scrollIntoView({block:'start'});
+  });
 
   panel.addEventListener('input', event => {
     const field = event.target;
@@ -335,6 +351,7 @@
   });
 
   function parentTransform(item) {
+    if (!map.contains(item)) return new DOMMatrixReadOnly();
     let transform = new DOMMatrixReadOnly(getComputedStyle(map).transform);
     if (item.parentElement !== map && item.matches('.pc')) {
       const photo = getComputedStyle(item.closest('.card'));
@@ -344,7 +361,7 @@
     return transform;
   }
 
-  map.addEventListener('pointerdown', event => {
+  document.addEventListener('pointerdown', event => {
     const item = event.target.closest('.editor-active');
     if (!item || event.button !== 0) return;
     select(items.get(item.dataset.editorKey));
@@ -354,7 +371,7 @@
     document.activeElement?.blur();
     event.preventDefault();
   });
-  map.addEventListener('pointermove', event => {
+  document.addEventListener('pointermove', event => {
     if (!drag || drag.id !== event.pointerId) return;
     const offset = new DOMPoint(event.clientX - drag.x, event.clientY - drag.y, 0, 0)
       .matrixTransform(drag.inverse);
@@ -373,8 +390,8 @@
     drag = null;
     save();
   }
-  map.addEventListener('pointerup', finishDrag);
-  map.addEventListener('lostpointercapture', finishDrag);
+  document.addEventListener('pointerup', finishDrag);
+  document.addEventListener('lostpointercapture', finishDrag);
 
   panel.querySelector('[data-reset]').addEventListener('click', () => {
     if (!selected) return;
@@ -433,6 +450,7 @@
     if (!selected || values(selected).removed) return;
     if (action === 'delete') return removeButton.click();
     if (action === 'flipX' || action === 'flipY') return moveOrFlip({ [action]: !values(selected)[action] });
+    if (selected.page === -1) return;
     const paper = paperPosition(chapter);
     if (!paper) return;
     const current = values(selected);
@@ -492,7 +510,7 @@
     const mode = event.target.value;
     event.target.value = '';
     const paper = paperPosition(chapter);
-    if (!mode || !selected || values(selected).removed || !paper || paper.element === selected.item) return;
+    if (!mode || !selected || selected.page === -1 || values(selected).removed || !paper || paper.element === selected.item) return;
     const target = paper.element.getBoundingClientRect();
     const bounds = selected.item.getBoundingClientRect();
     if (!target.width || !bounds.width) return;

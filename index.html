@@ -342,6 +342,8 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 .editor-active:active{cursor:grabbing}
 .story-layout-item:not(.hid){transform:rotate(var(--editor-tilt,0deg))}
 .it.editor-selected{outline:2px dashed #375b9c;outline-offset:3px}
+.hero .editor-selected{outline:2px dashed #375b9c;outline-offset:3px}
+.hero .story-layout-item[hidden]{display:none}
 .pc.editor-selected{background:#375b9c}
 .it.tp.editor-selected{background-color:#7c9ac9!important}
 .story-editor{position:fixed;z-index:40;top:64px;right:8px;width:min(260px,calc(100vw - 16px));margin:0;padding:10px;color:#243828;background:#fffdf4;border:1px solid #849780;border-radius:8px;box-shadow:0 3px 14px #26322533;text-align:left;font:13px/1.35 system-ui,sans-serif}
@@ -658,7 +660,7 @@ f();setInterval(f,1000)})();
 <script src="music.js?v=11"></script>
 <script type="module" src="gallery.js"></script>
 <script src="published-story-layout.js?v=5" defer></script>
-<script src="story-editor.js?v=photo-copies" defer></script>
+<script src="story-editor.js?v=homepage-names" defer></script>
 <script type="module" src="story-photo-viewer.js?v=relaxed-original-motion"></script>
 </body>
 </html>
