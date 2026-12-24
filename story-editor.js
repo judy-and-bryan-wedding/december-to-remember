@@ -266,7 +266,7 @@
     const item = source.item.cloneNode(true);
     const photo = placement.photo || published[key]?.placement?.photo;
     const image = item.querySelector('.photo img');
-    if (image && Array.isArray(photo) && /^DSC\d+\.jpg$/.test(photo[0])) {
+    if (image && Array.isArray(photo) && /^(?:DSC|IMG_)\d+\.jpg$/.test(photo[0])) {
       image.src = 'assets/story-photos/' + photo[0];
       image.alt = photo[1] || '';
     }

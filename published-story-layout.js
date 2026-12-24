@@ -259,9 +259,13 @@ window.publishedStoryLayout = {
     "tilt": -40,
     "size": 120
   },
+  "3:Title:1": {
+    "copy": "Things we both love to do"
+  },
   "3:Caption:1": {
     "x": -42,
-    "y": -21
+    "y": -21,
+    "copy": "More places to explore and more fun together."
   },
   "3:Paper clip:1": {
     "removed": true
@@ -321,7 +325,8 @@ window.publishedStoryLayout = {
       "source": "3:Photo:2",
       "left": 1787.8,
       "top": 1368.9,
-      "page": 3
+      "page": 3,
+      "photo": ["IMG_6105.jpg", "Judylyn and Bryan’s fourth shared-favorites photo"]
     },
     "removed": false
   },
