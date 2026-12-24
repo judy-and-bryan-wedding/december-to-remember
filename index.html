@@ -335,11 +335,11 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 .music-panel>*{position:relative;z-index:1}.music-panel>.music-copy,.music-panel>.music-toggle{opacity:0;transform:translate3d(12px,0,0);transition:opacity .2s ease,transform .38s cubic-bezier(.16,1,.3,1)}
 .music-cover{display:block;width:34px;height:34px;object-fit:cover;border-radius:6px}
 .music-panel>.music-toggle{left:-4px}
-.music-play-hint{display:none;position:absolute;right:-3px;bottom:57px;width:112px;height:52px;color:#3f593b;pointer-events:none;transform-origin:bottom right;overflow:visible}
-.music-play-hint text{fill:currentColor;stroke:#f9f7ef;stroke-width:.8px;paint-order:stroke fill;font:700 15px Jost,Arial,sans-serif}
+.music-play-hint{display:none;position:absolute;right:0;bottom:32px;z-index:3;width:64px;height:32px;color:#fff9e8;pointer-events:none;overflow:visible}
+.music-play-hint text{fill:currentColor;stroke:#29362b;stroke-width:1.35px;paint-order:stroke fill;font:700 10px Jost,Arial,sans-serif;letter-spacing:.035em}
 .music-player.needs-play-tap:not(.is-open) .music-play-hint{display:block;animation:music-hint-loop 8s ease-in-out infinite}
 .music-player.needs-play-tap:not(.is-open) .music-disc-button{animation:music-tap-wiggle 8s ease-in-out infinite}
-@keyframes music-hint-loop{0%,100%{opacity:0;transform:translateY(4px) rotate(8deg)}8%,23%{opacity:1;transform:translateY(-4px) rotate(-8deg)}36%,99%{opacity:0;transform:translateY(-10px) rotate(-10deg)}}
+@keyframes music-hint-loop{0%,100%{opacity:0}8%,30%{opacity:1}40%,99%{opacity:0}}
 @keyframes music-tap-wiggle{0%,5%,18%,100%{transform:none}8%{transform:rotate(-7deg)}11%{transform:rotate(6deg)}14%{transform:rotate(-3deg)}}
 @media(prefers-reduced-motion:reduce){
   .music-player.needs-play-tap:not(.is-open) .music-play-hint,
@@ -550,9 +550,9 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 </div>
 </div>
 <div class="music-player" id="music-player">
-  <svg class="music-play-hint" viewBox="0 0 112 52" aria-hidden="true" focusable="false">
-    <path id="music-hint-arc" d="M8 38 Q56 -2 104 33" fill="none"/>
-    <text><textPath href="#music-hint-arc" startOffset="55%" text-anchor="middle">Play me</textPath></text>
+  <svg class="music-play-hint" viewBox="0 0 64 32" aria-hidden="true" focusable="false">
+    <path id="music-hint-arc" d="M6 26 A27 27 0 0 1 58 26" fill="none"/>
+    <text><textPath href="#music-hint-arc" startOffset="50%" text-anchor="middle">Play me</textPath></text>
   </svg>
   <div class="music-panel" id="music-panel" aria-hidden="true">
     <img class="music-cover" src="assets/soundtrack-wedding.jpg" alt="">
