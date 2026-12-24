@@ -651,7 +651,7 @@ function animateSticker(art,delay){
     {opacity:1,transform:'translateY(0) scale(1)'}
   ];
   var animation=art.animate(frames,{
-    duration:previous?440:480,delay:delay,easing:'cubic-bezier(.2,.65,.3,1)'
+    duration:previous?740:850,delay:delay,easing:'ease-in-out'
   });
   stickerAnimations.set(art,animation);
 }
@@ -663,7 +663,7 @@ function revealStickers(k){
     var art=item.querySelector('img');
     if(!art||!art.complete||!art.naturalWidth)return;
     item.classList.remove('hid');
-    animateSticker(art,Math.min(i++*25,175));
+    animateSticker(art,Math.min(i++*40,260));
   });
 }
 m.addEventListener('load',function(event){
