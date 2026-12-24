@@ -48,12 +48,17 @@ h1 .name-amp{flex:none;font-size:.55em;line-height:1}
 .event-time{margin-top:9px;padding-right:.28em;font:500 12px/1.35 Jost,Arial,sans-serif;letter-spacing:.1em}
 .pages #venue{max-width:940px;text-align:center}
 .venue-address{max-width:460px;margin:0 auto 14px;font:normal 17px/1.5 Georgia,serif}
-.venue-directions{display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px auto 24px}
+.venue-media{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,176px);align-items:center;gap:clamp(8px,3vw,24px);max-width:680px;margin:18px auto 24px}
+.venue-directions{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
 .venue-directions .button{display:inline-flex;align-items:center;min-height:44px;padding:0 17px;border-radius:24px;background:#657d60;color:#fff;text-decoration:none}
-.venue-directions img{display:block;width:176px;height:176px;background:#fff;border:1px solid #c2cab9;border-radius:8px}
-.venue-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 auto}
+.venue-directions img{display:block;width:100%;max-width:176px;height:auto;background:#fff;border:1px solid #c2cab9;border-radius:8px}
+.venue-slideshow{min-width:0}
 .venue-photos img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
-@media(max-width:600px){.venue-photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.venue-photos img[hidden]{display:none}
+.venue-slide-controls{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:5px}
+.venue-slide-controls button{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;border:1px solid #a5b19c;border-radius:50%;background:#fffdf5;color:#3f593b;font:20px/1 system-ui;cursor:pointer}
+.venue-slide-controls span{font:12px/1.2 Jost,Arial,sans-serif}
+@media(max-width:520px){.venue-media{grid-template-columns:minmax(0,1fr) 104px}.venue-directions .button{padding:5px 8px;font-size:12px}.venue-directions small{font-size:11px}}
 .count{display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:360px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
 .u{padding:2px 0;border-left:1px solid var(--line)}
 .u:first-child{border-left:0}
@@ -331,8 +336,7 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 .music-cover{display:block;width:34px;height:34px;object-fit:cover;border-radius:6px}
 .music-panel>.music-toggle{left:-4px}
 .music-play-hint{display:none;position:absolute;right:-3px;bottom:57px;width:112px;height:52px;color:#3f593b;pointer-events:none;transform-origin:bottom right;overflow:visible}
-.music-play-hint text{fill:currentColor;stroke:#f9f7ef;stroke-width:.8px;paint-order:stroke fill;font:400 21px 'Brittany Signature','Segoe Print',cursive}
-@media(max-width:520px){.music-play-hint text{font-family:'Brittany Signature Mobile','Segoe Print',cursive}}
+.music-play-hint text{fill:currentColor;stroke:#f9f7ef;stroke-width:.8px;paint-order:stroke fill;font:700 15px Jost,Arial,sans-serif}
 .music-player.needs-play-tap:not(.is-open) .music-play-hint{display:block;animation:music-hint-loop 8s ease-in-out infinite}
 .music-player.needs-play-tap:not(.is-open) .music-disc-button{animation:music-tap-wiggle 8s ease-in-out infinite}
 @keyframes music-hint-loop{0%,100%{opacity:0;transform:translateY(4px) rotate(8deg)}8%,23%{opacity:1;transform:translateY(-4px) rotate(-8deg)}36%,99%{opacity:0;transform:translateY(-10px) rotate(-10deg)}}
@@ -520,18 +524,26 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
   <h2 id="venue-title">Alvarez Park Cafe</h2>
   <address class="venue-address">09 Bisig Road, Barangay Tagalag, Tagalag Fishing Village, Valenzuela City</address>
   <p><time datetime="2026-12-27T16:00:00+08:00">December 27, 2026 · 4:00 PM Philippine time</time></p>
-  <div class="venue-directions">
-    <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Alvarez%20Park%20Cafe%2C%2009%20Bisig%20Road%2C%20Barangay%20Tagalag%2C%20Tagalag%20Fishing%20Village%2C%20Valenzuela%20City" target="_blank" rel="noopener">Open in Google Maps</a>
-    <img src="assets/venue-maps-qr.png" width="176" height="176" loading="lazy" alt="Scan to find Alvarez Park Cafe in Google Maps">
-    <small>Scan the QR code or enter the address in Maps.</small>
-  </div>
-  <div class="venue-photos">
-    <img src="assets/venue/warm-lit-dining.webp" width="680" height="382" loading="lazy" decoding="async" alt="Outdoor dining area with warm string lights">
-    <img src="assets/venue/kingfisher-at-night.webp" width="680" height="479" loading="lazy" decoding="async" alt="Illuminated waterfront boats reflected in the water">
-    <img src="assets/venue/waterfront-at-dusk.webp" width="680" height="510" loading="lazy" decoding="async" alt="Waterfront venue and walkway at dusk">
-    <img src="assets/venue/cafe-patio.webp" width="680" height="510" loading="lazy" decoding="async" alt="Shaded patio seating at Alvarez Park Cafe">
-    <img src="assets/venue/fishermans-point-night.webp" width="680" height="510" loading="lazy" decoding="async" alt="The Fisherman’s Point lit up at night">
-    <img src="assets/venue/fishermans-point-day.webp" width="680" height="445" loading="lazy" decoding="async" alt="The Fisherman’s Point and waterfront walkway in daylight">
+  <div class="venue-media">
+    <div class="venue-slideshow" aria-label="Venue photos">
+      <div class="venue-photos" id="venue-photos">
+        <img src="assets/venue/warm-lit-dining.webp" width="680" height="382" loading="lazy" decoding="async" alt="Outdoor dining area with warm string lights">
+        <img hidden src="assets/venue/kingfisher-at-night.webp" width="680" height="479" loading="lazy" decoding="async" alt="Illuminated waterfront boats reflected in the water">
+        <img hidden src="assets/venue/waterfront-at-dusk.webp" width="680" height="510" loading="lazy" decoding="async" alt="Waterfront venue and walkway at dusk">
+        <img hidden src="assets/venue/cafe-patio.webp" width="680" height="510" loading="lazy" decoding="async" alt="Shaded patio seating at Alvarez Park Cafe">
+        <img hidden src="assets/venue/fishermans-point-night.webp" width="680" height="510" loading="lazy" decoding="async" alt="The Fisherman’s Point lit up at night">
+        <img hidden src="assets/venue/fishermans-point-day.webp" width="680" height="445" loading="lazy" decoding="async" alt="The Fisherman’s Point and waterfront walkway in daylight">
+      </div>
+      <div class="venue-slide-controls">
+        <button id="venue-prev" type="button" aria-label="Previous venue photo" aria-controls="venue-photos">‹</button>
+        <span id="venue-slide-number" aria-live="polite">1 / 6</span>
+        <button id="venue-next" type="button" aria-label="Next venue photo" aria-controls="venue-photos">›</button>
+      </div>
+    </div>
+    <div class="venue-directions">
+      <img src="assets/venue-maps-qr.png" width="176" height="176" loading="lazy" alt="Scan to find Alvarez Park Cafe in Google Maps">
+      <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Alvarez%20Park%20Cafe%2C%2009%20Bisig%20Road%2C%20Barangay%20Tagalag%2C%20Tagalag%20Fishing%20Village%2C%20Valenzuela%20City" target="_blank" rel="noopener">Open in Google Maps</a>
+    </div>
   </div>
 </section>
 <footer>Judylyn &amp; Bryan · 2026<a class="qr-link" href="qr-card.html">Wedding website QR</a></footer>
@@ -787,5 +799,6 @@ f();setInterval(f,1000)})();
 <script src="story-editor.js?v=mobile-name-glyphs" defer></script>
 <script type="module" src="story-photo-viewer.js?v=relaxed-original-motion"></script>
 <script src="mobile-taps.js" defer></script>
+<script src="venue-slideshow.js" defer></script>
 </body>
 </html>
