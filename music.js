@@ -3,8 +3,10 @@ const player=document.getElementById('music-player');
 const music=document.getElementById('music');
 const musicPanel=document.getElementById('music-panel');
 const musicToggle=document.getElementById('music-toggle');
+const musicEntry=document.getElementById('enter-with-music');
 let fadeFrame=0;
 let playerOpen=false;
+let introTimer=0;
 let scratchContext=null;
 
 const mediaSession='mediaSession' in navigator&&'MediaMetadata' in window?navigator.mediaSession:null;
@@ -94,6 +96,7 @@ document.querySelectorAll('.petals b').forEach((petal,index)=>{
 
 function syncMusicButton(){
   const isPaused=song.paused;
+  document.getElementById('music-status').textContent=isPaused?'Wedding theme song':'Now playing';
   player.classList.toggle('is-playing',!isPaused);
   musicToggle.setAttribute('aria-label',isPaused?'Play Libu-Libong Buwan (Uuwian)':'Pause Libu-Libong Buwan (Uuwian)');
   music.title=isPaused?'Open music player':'Libu-Libong Buwan (Uuwian) is playing';
@@ -101,6 +104,10 @@ function syncMusicButton(){
 }
 
 function setPlayerOpen(open){
+  if(!open){
+    clearTimeout(introTimer);
+    introTimer=0;
+  }
   playerOpen=open;
   player.classList.toggle('is-open',open);
   music.setAttribute('aria-expanded',String(open));
@@ -160,6 +167,7 @@ function pauseMusic(){
 }
 
 async function playMusic(){
+  if(!song.paused)return true;
   cancelAnimationFrame(fadeFrame);
   try{
     song.volume=0;
@@ -176,7 +184,21 @@ async function playMusic(){
     music.title='Tap to retry music playback';
   }
   syncMusicButton();
+  return !song.paused;
 }
+
+musicEntry?.addEventListener('click',async()=>{
+  musicEntry.disabled=true;
+  setPlayerOpen(true);
+  const playing=await playMusic();
+  musicEntry.disabled=false;
+  if(!playing)return;
+  if(playerOpen){
+    clearTimeout(introTimer);
+    introTimer=setTimeout(()=>setPlayerOpen(false),5500);
+  }
+  document.getElementById('story').scrollIntoView({block:'start'});
+});
 
 music.addEventListener('click',()=>{
   music.classList.remove('is-shining');
@@ -192,7 +214,7 @@ musicToggle.addEventListener('click',()=>{
   else pauseMusic();
 });
 window.addEventListener('scroll',()=>{
-  if(playerOpen&&!song.paused)setPlayerOpen(false);
+  if(playerOpen&&!song.paused&&!introTimer)setPlayerOpen(false);
 },{passive:true});
 song.addEventListener('play',syncMusicButton);
 song.addEventListener('pause',syncMusicButton);
