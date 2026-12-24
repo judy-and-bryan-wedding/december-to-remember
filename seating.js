@@ -1,46 +1,66 @@
 (function(){
-  const guestNames=[
-    'Esther Celine Sampaga','Alyzza Ann Guevarra','Felirose Nuevo',
-    'Jemar Rañin','Catherine Malto','Adrian Sampaga','Patricia Marie Tungcab-Sampaga','Catherine Lao','Andong Sampaga III',
-    'Cherry Mae Fuentes','Lyssa Eunice Sampaga','Jaselle Jimenez','Rosario Bernadeth Baltazar','Celyn Cortez',
-    'Janella Gail Guevarra','Jerwin Guevarra','Bernard Jay Sampaga','Eriel Fredrick Abizo','Pierre Angelli Abizo',
-    'Niña Eunice Abizo','Mirasol Sampaga','Jerome Guevarra','Steffany Maddison Sampaga',
-    'Estilita Cruz','Steven Matthew Sampaga','Arnold Parilla','Rowena Guevarra','Joselito Guevarra',
-    'Ian Gabriel Toldo','Ravenmarc Sacare','Janine Dagdag','Lorna Gotardo','Louise Alessandra Nuevo','Lucia Cortez',
-    'Macon Nabong','Ginalyn Guevarra','Marc Andrew Tan','Felicidad Abizo','Elino Abizo Jr','Arcelli Adona',
-    'Joshua Guevarra','Berlin Sze-Ching','Eric Ching','Spencer Sze','Rona Lim','Paul Dagdag',
-    'Jefferson Tan','Maria Catherine Sango','Alaine Toldo'
+  const assignments = [
+    [1, "Spencer Sze"],
+    [2, "Berlin Sze-Ching"],
+    [3, "Lorna Gotardo"],
+    [4, "Maria Catherine Sango"],
+    [5, "Rona Lim"],
+    [6, "Ian Gabriel Toldo"],
+    [7, "Marc Andrew Tan"],
+    [8, "Eric Ching"],
+    [9, "Jefferson Tan"],
+    [10, "Jemar Rañin"],
+    [11, "Ravenmarc Sacare"],
+    [12, "Cherry Mae Fuentes"],
+    [13, "Alaine Toldo"],
+    [14, "Rowena Guevarra"],
+    [15, "Joselito Guevarra"],
+    [16, "Jerome Guevarra"],
+    [17, "Jaselle Jimenez"],
+    [18, "Joshua Guevarra"],
+    [19, "Janella Gail Guevarra"],
+    [20, "Ginalyn Guevarra"],
+    [21, "Jerwin Guevarra"],
+    [22, "Rosario Bernadeth Baltazar"],
+    [23, "Janine Dagdag"],
+    [24, "Paul Dagdag"],
+    [25, "Steffany Maddison Sampaga"],
+    [26, "Mirasol Sampaga"],
+    [27, "Estilita Cruz"],
+    [28, "Andong Sampaga III"],
+    [29, "Catherine Lao"],
+    [30, "Bernard Jay Sampaga"],
+    [31, "Esther Celine Sampaga"],
+    [32, "Patricia Marie Tungcab-Sampaga"],
+    [33, "Adrian Sampaga"],
+    [34, "Catherine Malto"],
+    [35, "Lyssa Eunice Sampaga"],
+    [36, "Arnold Parilla"],
+    [37, "Steven Matthew Sampaga"],
+    [38, "Louise Alessandra Nuevo"],
+    [39, "Felicidad Abizo"],
+    [40, "Elino Abizo Jr"],
+    [41, "Eriel Fredrick Abizo"],
+    [42, "Pierre Angelli Abizo"],
+    [43, "Niña Eunice Abizo"],
+    [44, "Alyzza Ann Guevarra"],
+    [45, "Rachel See"],
+    [46, "Lucia Cortez"],
+    [47, "Felirose Nuevo"],
+    [48, "Arcelli Adona"],
+    [49, "Celyn Cortez"],
+    [50, "Macon Nabong"],
+    [51, "Marjorie Deang"]
   ];
 
-  // The supplied plan is read down the left side of each table, then down the
-  // right side. Seat 13 is inserted for Alaine, so plan seats 13+ shift by one.
-  const originalSeats=new Map([
-    ['Esther Celine Sampaga',30],['Alyzza Ann Guevarra',48],['Felirose Nuevo',44],['Jemar Rañin',10],
-    ['Catherine Malto',33],['Adrian Sampaga',32],['Patricia Marie Tungcab-Sampaga',31],['Catherine Lao',28],
-    ['Andong Sampaga III',27],['Cherry Mae Fuentes',12],['Lyssa Eunice Sampaga',34],['Jaselle Jimenez',16],
-    ['Rosario Bernadeth Baltazar',21],['Celyn Cortez',47],['Janella Gail Guevarra',18],['Jerwin Guevarra',20],
-    ['Bernard Jay Sampaga',29],['Eriel Fredrick Abizo',39],['Pierre Angelli Abizo',40],['Niña Eunice Abizo',41],
-    ['Mirasol Sampaga',25],['Jerome Guevarra',15],['Steffany Maddison Sampaga',24],['Estilita Cruz',26],
-    ['Steven Matthew Sampaga',36],['Arnold Parilla',35],['Rowena Guevarra',13],['Joselito Guevarra',14],
-    ['Ian Gabriel Toldo',6],['Ravenmarc Sacare',11],['Janine Dagdag',22],['Lorna Gotardo',3],
-    ['Louise Alessandra Nuevo',45],['Lucia Cortez',43],['Macon Nabong',42],['Ginalyn Guevarra',19],
-    ['Marc Andrew Tan',7],['Felicidad Abizo',37],['Elino Abizo Jr',38],['Arcelli Adona',46],
-    ['Joshua Guevarra',17],['Berlin Sze-Ching',2],['Eric Ching',8],['Spencer Sze',1],['Rona Lim',5],
-    ['Paul Dagdag',23],['Jefferson Tan',9],['Maria Catherine Sango',4]
-  ]);
-
-  const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-  const uniqueGuests=[];
-  const seen=new Set();
-  guestNames.forEach(name=>{
-    const key=normalize(name);
-    if(seen.has(key))return;
-    seen.add(key);
-    const original=originalSeats.get(name);
-    const seat=name==='Alaine Toldo'?13:(original?(original>=13?original+1:original):null);
-    const table=!seat?null:seat<=13?'Table One':seat<=37?'Table Two':'Table Three';
-    uniqueGuests.push({name,key,table,seat});
-  });
+  const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const uniqueGuests = assignments.filter(([, name]) => name.trim()).map(([seat, name]) => ({
+    name,
+    key: normalize(name),
+    table: seat <= 13 ? 'Table One' : seat <= 37 ? 'Table Two' : 'Table Three',
+    seat
+  }));
 
   const nav=document.querySelector('nav');
   if(nav&&!nav.querySelector('a[href="#seats"]')){
@@ -130,7 +150,15 @@
       const sideCount=Math.floor(count/2);
       const seat=document.createElement('span');
       let x,y;
-      if(index<sideCount){
+      if(start===38){
+        if(number===38||number===45){
+          x=71;
+          y=number===38?3:266;
+        }else{
+          x=number<45?28:114;
+          y=38+(number-(number<45?39:46))*36;
+        }
+      }else if(index<sideCount){
         x=count>13?30:28;
         y=count>13?18+index*25:38+index*36;
       }else if(index<sideCount*2){
