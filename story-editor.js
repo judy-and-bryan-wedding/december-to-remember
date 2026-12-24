@@ -171,6 +171,15 @@
       ? 'calc(' + x + ' * var(--home-name-x-unit, 1px)) ' + y + 'px'
       : x + 'px ' + y + 'px';
     entry.item.style.scale = (size / 100 * (flipX ? -1 : 1)) + ' ' + (size / 100 * (flipY ? -1 : 1));
+    if (entry.page === -1) {
+      entry.item.style.setProperty('--home-name-x', x);
+      entry.item.style.setProperty('--home-name-y', y + 'px');
+      entry.item.style.setProperty('--home-name-size', size / 100);
+      const transforms = [];
+      if (tilt) transforms.push('rotate(' + tilt + 'deg)');
+      if (flipX || flipY) transforms.push('scale(' + (flipX ? -1 : 1) + ',' + (flipY ? -1 : 1) + ')');
+      entry.item.style.setProperty('--home-name-rotation', transforms.join(' ') || 'none');
+    }
     // Replace the base rotation in editor mode, including chapter-specific CSS.
     entry.item.style.setProperty('--editor-tilt', tilt + 'deg');
     entry.item.style.zIndex = Number.isInteger(edits[entry.key]?.layer) ? edits[entry.key].layer : '';
