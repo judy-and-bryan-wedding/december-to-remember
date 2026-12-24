@@ -1,5 +1,8 @@
 // Exported layout for the public story pages.
 window.publishedStoryLayout = {
+  "1:Tape:3": {
+    "removed": true
+  },
   "home:bryan": {
     "x": 89,
     "y": 9,
