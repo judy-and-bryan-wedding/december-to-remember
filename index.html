@@ -23,13 +23,14 @@ a:focus-visible{outline:2px solid var(--leaf);outline-offset:3px;border-radius:6
 @keyframes monogram-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .kick{font:11px/1 Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--soft);margin:0 0 14px;padding-left:.34em}
 @font-face{font-family:'Brittany Signature';src:url('assets/BrittanySignature.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Brittany Signature Mobile';src:url('assets/BrittanySignature-Mobile.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 .hero h1{width:100%;margin:0;font:400 clamp(50px,15vw,82px)/1 'Brittany Signature','Pinyon Script','Segoe Script',cursive;letter-spacing:0}
 h1 .first-name{display:block;margin-bottom:.14em}
 h1 .second-line{display:flex;align-items:center;justify-content:center;gap:.24em;margin-top:.08em}
 h1 .name-amp{flex:none;font-size:.55em;line-height:1}
 .hero .first-name,.hero .second-line>span:not(.name-amp){font-size:.78em}
 @media(max-width:520px){
-  .hero h1{--home-name-x-unit:min(1px,.16vw);padding-bottom:12px;overflow:visible}
+  .hero h1{--home-name-x-unit:min(1px,.16vw);padding-bottom:12px;overflow:visible;font-family:'Brittany Signature Mobile','Brittany Signature','Segoe Script',cursive}
   .hero h1 [data-editor-key^="home:"]{
     position:relative;left:calc(var(--home-name-x,0) * var(--home-name-x-unit));
     top:var(--home-name-y,0px);translate:none!important;scale:none!important;
@@ -317,8 +318,8 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 .music-panel>*{position:relative;z-index:1}.music-panel>.music-copy,.music-panel>.music-toggle{opacity:0;transform:translate3d(12px,0,0);transition:opacity .2s ease,transform .38s cubic-bezier(.16,1,.3,1)}
 .music-cover{display:block;width:34px;height:34px;object-fit:cover;border-radius:6px}
 .music-panel>.music-toggle{left:-4px}
-.music-play-hint{display:none;position:absolute;right:0;bottom:73px;width:max-content;padding:6px 10px;border-radius:8px;background:#29392a;color:#fff;font:600 12px/1.2 Jost,Arial,sans-serif;pointer-events:none;white-space:nowrap}
-.music-play-hint::after{content:"";position:absolute;right:24px;top:100%;border:6px solid transparent;border-top-color:#29392a}
+.music-play-hint{display:none;position:absolute;right:47px;bottom:69px;width:max-content;color:#314b2e;font:400 19px/1.4 'Brittany Signature Mobile','Segoe Print',cursive;text-shadow:0 0 3px #faf8ef,0 0 7px #faf8ef;pointer-events:none;white-space:nowrap}
+.music-play-hint::after{content:"⤵";position:absolute;left:calc(100% + 3px);top:9px;font:25px/1 Georgia,serif;transform:rotate(-13deg)}
 .music-player.needs-play-tap:not(.is-open) .music-play-hint{display:block;animation:music-hint-loop 8s ease-in-out infinite}
 .music-player.needs-play-tap:not(.is-open) .music-disc-button{animation:music-tap-wiggle 8s ease-in-out infinite}
 @keyframes music-hint-loop{0%,100%{opacity:0;transform:translateY(5px)}5%,32%{opacity:1;transform:none}40%,99%{opacity:0;transform:translateY(5px)}}
@@ -505,7 +506,7 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 </div>
 </div>
 <div class="music-player" id="music-player">
-  <span class="music-play-hint" aria-hidden="true">Play me</span>
+  <span class="music-play-hint" aria-hidden="true">Play me ♫</span>
   <div class="music-panel" id="music-panel" aria-hidden="true">
     <img class="music-cover" src="assets/soundtrack-wedding.jpg" alt="">
     <div class="music-copy"><small><span class="music-eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="music-status">Wedding theme song</span></small><strong>Libu-Libong Buwan (Uuwian)</strong><span>Kyle Raphael</span></div>
