@@ -316,6 +316,7 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 .music-panel::after{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(24,34,23,.92) 0%,rgba(28,39,27,.7) 56%,rgba(30,42,29,.32) 100%)}
 .music-panel>*{position:relative;z-index:1}.music-panel>.music-copy,.music-panel>.music-toggle{opacity:0;transform:translate3d(12px,0,0);transition:opacity .2s ease,transform .38s cubic-bezier(.16,1,.3,1)}
 .music-cover{display:block;width:34px;height:34px;object-fit:cover;border-radius:6px}
+.music-panel>.music-toggle{left:-4px}
 @media(max-width:345px){.music-player .music-copy>strong{font-size:11px}}
 .music-player.is-open .music-panel{opacity:1;visibility:visible;-webkit-clip-path:inset(0 round 20px);clip-path:inset(0 round 20px);pointer-events:auto;transition-delay:0s}
 .music-player.is-open .music-panel>.music-copy,.music-player.is-open .music-panel>.music-toggle{opacity:1;transform:translate3d(0,0,0);transition-delay:.14s}
