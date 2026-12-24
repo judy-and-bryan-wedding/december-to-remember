@@ -3,9 +3,12 @@ const player=document.getElementById('music-player');
 const music=document.getElementById('music');
 const musicPanel=document.getElementById('music-panel');
 const musicToggle=document.getElementById('music-toggle');
+const musicStatus=document.getElementById('music-status');
 let fadeFrame=0;
 let playerOpen=false;
 let scratchContext=null;
+let needsPlayTap=false;
+let scrollVersion=0;
 
 const mediaSession='mediaSession' in navigator&&'MediaMetadata' in window?navigator.mediaSession:null;
 
@@ -95,17 +98,25 @@ document.querySelectorAll('.petals b').forEach((petal,index)=>{
 function syncMusicButton(){
   const isPaused=song.paused;
   player.classList.toggle('is-playing',!isPaused);
+  musicStatus.textContent=isPaused?'Wedding theme song':'Now playing';
   musicToggle.setAttribute('aria-label',isPaused?'Play Libu-Libong Buwan (Uuwian)':'Pause Libu-Libong Buwan (Uuwian)');
-  music.title=isPaused?'Open music player':'Libu-Libong Buwan (Uuwian) is playing';
+  syncDiscLabel();
   syncLockScreen();
+}
+
+function syncDiscLabel(){
+  const label=needsPlayTap?'Play wedding music':playerOpen?'Close music player':'Open music player';
+  music.setAttribute('aria-label',label);
+  music.title=label;
 }
 
 function setPlayerOpen(open){
   playerOpen=open;
   player.classList.toggle('is-open',open);
   music.setAttribute('aria-expanded',String(open));
-  music.setAttribute('aria-label',open?'Close music player':'Open music player');
   musicPanel.setAttribute('aria-hidden',String(!open));
+  musicToggle.tabIndex=open?0:-1;
+  syncDiscLabel();
 }
 
 function playRecordScratch(){
@@ -160,6 +171,7 @@ function pauseMusic(){
 }
 
 async function playMusic(){
+  if(!song.paused)return true;
   cancelAnimationFrame(fadeFrame);
   try{
     song.volume=0;
@@ -172,27 +184,36 @@ async function playMusic(){
       if(progress<1)fadeFrame=requestAnimationFrame(fade);
     }
     fadeFrame=requestAnimationFrame(fade);
-  }catch{
-    music.title='Tap to retry music playback';
-  }
+  }catch{return false;}
+  needsPlayTap=false;
   syncMusicButton();
+  return true;
+}
+
+async function playAndShow(){
+  const beforeScroll=scrollVersion;
+  if(await playMusic()){
+    if(beforeScroll===scrollVersion)setPlayerOpen(true);
+  }else if(song.paused){
+    needsPlayTap=true;
+    syncDiscLabel();
+  }
 }
 
 music.addEventListener('click',()=>{
-  music.classList.remove('is-shining');
-  void music.offsetWidth;
-  music.classList.add('is-shining');
+  if(needsPlayTap&&song.paused){
+    void playAndShow();
+    return;
+  }
   setPlayerOpen(!playerOpen);
-});
-music.addEventListener('animationend',event=>{
-  if(event.animationName==='music-label-glow')music.classList.remove('is-shining');
 });
 musicToggle.addEventListener('click',()=>{
   if(song.paused)playMusic();
   else pauseMusic();
 });
 window.addEventListener('scroll',()=>{
-  if(playerOpen&&!song.paused)setPlayerOpen(false);
+  scrollVersion++;
+  if(playerOpen)setPlayerOpen(false);
 },{passive:true});
 song.addEventListener('play',syncMusicButton);
 song.addEventListener('pause',syncMusicButton);
@@ -201,3 +222,4 @@ song.addEventListener('durationchange',syncLockScreen);
 song.addEventListener('timeupdate',syncLockScreen);
 setPlayerOpen(false);
 syncMusicButton();
+if(new URLSearchParams(location.search).get('edit')!=='story')void playAndShow();
