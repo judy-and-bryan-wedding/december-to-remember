@@ -48,9 +48,8 @@ h1 .name-amp{flex:none;font-size:.55em;line-height:1}
 .event-time{margin-top:9px;padding-right:.28em;font:500 12px/1.35 Jost,Arial,sans-serif;letter-spacing:.1em}
 .pages #venue{max-width:940px;text-align:center}
 .pages #venue-title{font-size:clamp(20px,6vw,32px);white-space:nowrap}
-.venue-address-row{display:grid;grid-template-columns:minmax(0,1fr) 104px;align-items:center;gap:14px;max-width:440px;margin:0 auto}
-.venue-address{margin:0;font:normal 17px/1.5 Georgia,serif;text-align:left}
-.venue-address-row img{display:block;width:100%;height:auto;background:#fff;border:1px solid #c2cab9;border-radius:8px}
+.venue-address{max-width:440px;margin:0 auto;font:normal 17px/1.5 Georgia,serif;text-align:center}
+.venue-maps-qr{display:block;width:min(192px,52vw);height:auto;background:#fff;border:1px solid #c2cab9;border-radius:8px}
 .venue-media{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:14px;max-width:540px;margin:18px auto 24px}
 .venue-maps-link{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:24px;background:#657d60;color:#fff;text-decoration:none;white-space:nowrap;font:13px Jost,Arial,sans-serif}
 .venue-slideshow{min-width:0;width:100%}
@@ -59,7 +58,7 @@ h1 .name-amp{flex:none;font-size:.55em;line-height:1}
 .venue-slide-controls{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:5px}
 .venue-slide-controls button{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;border:1px solid #a5b19c;border-radius:50%;background:#fffdf5;color:#3f593b;font:20px/1 system-ui;cursor:pointer}
 .venue-slide-controls span{font:12px/1.2 Jost,Arial,sans-serif}
-@media(max-width:520px){.venue-address-row{grid-template-columns:minmax(0,1fr) 96px;gap:10px}.venue-address{font-size:15px}.venue-slide-controls{gap:6px}.venue-maps-link{font-size:12px;padding:0 9px}}
+@media(max-width:520px){.venue-address{font-size:15px}.venue-slide-controls{gap:6px}.venue-maps-link{font-size:12px;padding:0 9px}}
 .count{display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:360px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
 .u{padding:2px 0;border-left:1px solid var(--line)}
 .u:first-child{border-left:0}
@@ -523,10 +522,7 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 <section id="venue" aria-labelledby="venue-title">
   <p class="kick">Getting there</p>
   <h2 id="venue-title">Alvarez Park Cafe</h2>
-  <div class="venue-address-row">
-    <address class="venue-address">09 Bisig Road, Barangay Tagalag, Tagalag Fishing Village, Valenzuela City</address>
-    <img src="assets/venue-maps-qr.png" width="104" height="104" loading="lazy" alt="Scan to find Alvarez Park Cafe in Google Maps">
-  </div>
+  <address class="venue-address">09 Bisig Road, Barangay Tagalag, Tagalag Fishing Village, Valenzuela City</address>
   <div class="venue-media">
     <div class="venue-slideshow" aria-label="Venue photos">
       <div class="venue-photos" id="venue-photos">
@@ -544,6 +540,7 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
         <a class="venue-maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=Alvarez%20Park%20Cafe%2C%2009%20Bisig%20Road%2C%20Barangay%20Tagalag%2C%20Tagalag%20Fishing%20Village%2C%20Valenzuela%20City" target="_blank" rel="noopener">Open in Google Maps</a>
       </div>
     </div>
+    <img class="venue-maps-qr" src="assets/venue-maps-qr.png" width="192" height="192" loading="lazy" alt="Scan to find Alvarez Park Cafe in Google Maps">
   </div>
 </section>
 <footer>Judylyn &amp; Bryan · 2026<a class="qr-link" href="qr-card.html">Wedding website QR</a></footer>
@@ -551,7 +548,7 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 </div>
 <div class="music-player" id="music-player">
   <svg class="music-play-hint" viewBox="0 0 64 32" aria-hidden="true" focusable="false">
-    <path id="music-hint-arc" d="M6 26 A27 27 0 0 1 58 26" fill="none"/>
+    <path id="music-hint-arc" d="M4 25 Q32 -2 60 25" fill="none"/>
     <text><textPath href="#music-hint-arc" startOffset="50%" text-anchor="middle">Play me</textPath></text>
   </svg>
   <div class="music-panel" id="music-panel" aria-hidden="true">
